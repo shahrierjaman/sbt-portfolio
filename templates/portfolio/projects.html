@@ -1,0 +1,63 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}All projects | {{ profile.name }}{% endblock %}
+{% block description %}All {{ total }} projects by {{ profile.name }}: machine learning and NLP apps, Django web applications and small desktop tools, each with a case study and a link to the code.{% endblock %}
+{% block og_title %}All projects | {{ profile.name }}{% endblock %}
+{% block main %}
+    <section class="page-hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-atmosphere"></div>
+        <div class="hero-grid"></div>
+      </div>
+      <div class="container">
+        <p class="hero-label">Projects</p>
+        <h1 class="page-title">All projects</h1>
+        <p class="page-lead">A full list of what I have built, from fine-tuned language models and recommendation systems to Django apps, a deployment guide and small desktop tools. The {{ featured_word }} on the home page are the ones I would show first.</p>
+        <dl class="page-stats">
+          <div><dt>Projects</dt><dd>{{ total }}</dd></div>
+          {% for c in categories %}{% if c.project_count %}<div><dt>{{ c.short_name }}</dt><dd>{{ c.project_count }}</dd></div>{% endif %}{% endfor %}
+          {% if demo_count %}<div><dt>Live demos</dt><dd>{{ demo_count }}</dd></div>{% endif %}
+        </dl>
+        <p class="page-note">The artwork on each card illustrates how the project works. It is not a screenshot; real screenshots are on the project pages that have them.</p>
+      </div>
+    </section>
+
+    <section class="listing" data-listing aria-label="Project list">
+      <div class="container">
+        <div class="listing-toolbar" data-toolbar>
+          <div class="chips" role="group" aria-label="Filter projects">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">All <span class="n">{{ total }}</span></button>
+            {% if featured_count %}<button class="chip" type="button" data-filter="featured" aria-pressed="false">Featured <span class="n">{{ featured_count }}</span></button>{% endif %}
+            {% for c in categories %}{% if c.project_count %}<button class="chip" type="button" data-filter="{{ c.slug }}" aria-pressed="false">{{ c.short_name }} <span class="n">{{ c.project_count }}</span></button>{% endif %}{% endfor %}
+          </div>
+          <div class="listing-tools">
+            <div class="search" role="search">
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+              <input class="search-input" type="search" placeholder="Search projects" aria-label="Search projects" data-search autocomplete="off" spellcheck="false">
+              <button class="search-clear" type="button" aria-label="Clear search" data-search-clear hidden><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+            </div>
+            <p class="result-count" data-result-count data-noun="projects" data-noun-one="project" role="status" aria-live="polite">{{ total }} projects</p>
+          </div>
+        </div>
+
+        <div class="listing-groups">
+          {% for c in categories %}{% if c.projects_list %}
+          <section class="listing-group" data-group aria-labelledby="g-{{ c.slug }}">
+            <header class="group-head">
+              <h2 class="group-title" id="g-{{ c.slug }}">{{ c.name }} <span class="group-count">{{ c.project_count }}</span></h2>
+              <p class="group-blurb">{{ c.blurb }}</p>
+            </header>
+            <div class="project-grid">
+              {% for p in c.projects_list %}{% include 'portfolio/_project_card.html' with p=p listing=True %}{% endfor %}
+            </div>
+          </section>
+          {% endif %}{% endfor %}
+        </div>
+
+        <div class="listing-empty" data-empty hidden>
+          <p class="listing-empty-title">No projects match.</p>
+          <p>Try a different word, or <button class="link-button" type="button" data-reset>show all projects</button>.</p>
+        </div>
+      </div>
+    </section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/listing.js' %}" defer></script>{% endblock %}

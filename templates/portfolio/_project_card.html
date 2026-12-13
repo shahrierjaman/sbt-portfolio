@@ -1,0 +1,16 @@
+{% load static %}<article class="project-card listing-item"{% if listing %} data-item data-category="{{ p.category.slug }}" data-featured="{{ p.is_featured|yesno:'true,false' }}" data-search="{{ p.search_text }}" style="--n:{{ forloop.counter0|default:0 }}"{% endif %}>
+  <div class="card-cover">
+    <img src="{{ p.cover_url }}" alt="" width="480" height="300" loading="lazy" decoding="async">
+    {% if p.is_featured %}<span class="card-flag">Featured</span>{% endif %}
+  </div>
+  <div class="card-body">
+    <p class="card-meta"><span>{{ p.kind|default:p.category.short_name }}</span>{% if p.year %}<span>{{ p.year }}</span>{% endif %}</p>
+    <h3 class="card-title"><a class="stretched-link" href="{{ p.get_absolute_url }}">{{ p.title }}</a></h3>
+    <p class="card-desc">{% if p.needs_details %}<span class="todo">{{ p.summary }}</span>{% else %}{{ p.summary }}{% endif %}</p>
+    {% if p.tags %}<ul class="tags">{% for t in p.tags|slice:":3" %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+    <div class="card-foot">
+      <span class="card-more" aria-hidden="true">Case study <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      <span class="card-links">{% if p.repo_url %}<a href="{{ p.repo_url }}" target="_blank" rel="noopener" aria-label="Code for {{ p.title }} on GitHub">Code<span class="visually-hidden"> (opens in a new tab)</span></a>{% endif %}{% if p.demo_url %}<a href="{{ p.demo_url }}" target="_blank" rel="noopener" aria-label="Live demo of {{ p.title }}">Demo<span class="visually-hidden"> (opens in a new tab)</span></a>{% endif %}</span>
+    </div>
+  </div>
+</article>

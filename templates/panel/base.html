@@ -1,0 +1,53 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}Admin panel{% endblock %} | {{ profile.name }}</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
+  <link rel="stylesheet" href="{% static 'css/panel.css' %}">
+</head>
+<body class="panel-body">
+  <header class="panel-header">
+    <div class="container panel-header-inner">
+      <a class="brand" href="{% url 'panel_dashboard' %}">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M3 10l7-3.5v16L3 26z" fill="#A8B9CE"/>
+          <path d="M12.5 8l7-3.5v19L12.5 27z" fill="#7895BC"/>
+          <path d="M22 6l7-3.5v22L22 28z" fill="#4A6891"/>
+        </svg>
+        <span>Admin panel</span>
+      </a>
+      {% if user.is_authenticated %}
+      <nav class="panel-nav" aria-label="Admin">
+        <a href="{% url 'panel_dashboard' %}"{% if not table %} class="is-active"{% endif %}>Dashboard</a>
+        <a href="{% url 'panel_list' 'projects' %}"{% if table == 'projects' %} class="is-active"{% endif %}>Projects</a>
+        <a href="{% url 'panel_list' 'categories' %}"{% if table == 'categories' %} class="is-active"{% endif %}>Categories</a>
+        <a href="{% url 'panel_list' 'notes' %}"{% if table == 'notes' %} class="is-active"{% endif %}>Notes</a>
+        <a href="{% url 'panel_list' 'messages' %}"{% if table == 'messages' %} class="is-active"{% endif %}>Messages</a>
+        <a href="{% url 'panel_profile' %}"{% if table == 'profile' %} class="is-active"{% endif %}>Site profile</a>
+        <a href="{% url 'panel_list' 'users' %}"{% if table == 'users' %} class="is-active"{% endif %}>Users</a>
+        <a href="{% url 'home' %}">View website</a>
+        <form method="post" action="{% url 'panel_logout' %}" class="panel-logout">
+          {% csrf_token %}
+          <button type="submit">Log out ({{ user.username }})</button>
+        </form>
+      </nav>
+      {% endif %}
+    </div>
+  </header>
+
+  <main class="container panel-main">
+    {% if messages %}
+      {% for message in messages %}
+      <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %}" role="status">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

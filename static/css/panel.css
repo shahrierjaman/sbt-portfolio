@@ -1,0 +1,64 @@
+/* Custom admin panel — same light theme/tokens as the website. */
+.panel-body { background: var(--bg); min-height: 100vh; }
+.panel-header {
+  background: rgba(247,248,246,.92); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 100;
+}
+.panel-header-inner { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; padding-top: .8rem; padding-bottom: .8rem; }
+.panel-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .9rem; margin-left: auto; font-size: .95rem; }
+.panel-nav a { color: var(--ink-soft); text-decoration: none; padding: .25rem .1rem; }
+.panel-nav a:hover { color: var(--ink); }
+.panel-nav a.is-active { color: var(--accent-ink); font-weight: 600; border-bottom: 2px solid var(--accent); }
+.panel-logout { margin: 0; }
+.panel-logout button {
+  background: none; border: 1px solid var(--line-strong); border-radius: 999px;
+  padding: .3rem .85rem; color: var(--ink-soft); cursor: pointer; font-size: .9rem;
+}
+.panel-logout button:hover { border-color: var(--accent); color: var(--ink); }
+.panel-main { padding-top: 2rem; padding-bottom: 3.5rem; }
+.panel-title { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: .4rem; }
+.panel-sub { color: var(--muted-strong); margin-bottom: 1.6rem; }
+
+.panel-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+.panel-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  padding: 1.1rem 1.2rem; text-decoration: none; color: var(--ink);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
+}
+.panel-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--line-strong); color: var(--ink); }
+.panel-card .n { font-family: var(--font-display); font-size: 1.9rem; font-weight: 600; line-height: 1.1; }
+.panel-card .label { color: var(--muted-strong); font-size: .92rem; }
+.panel-card .badge-unread { background: var(--accent-ink); color: #fff; border-radius: 999px; padding: .05rem .55rem; font-size: .78rem; font-weight: 600; }
+
+.panel-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.3rem; }
+.panel-table-wrap { overflow-x: auto; }
+.panel-table { width: 100%; border-collapse: collapse; font-size: .96rem; }
+.panel-table th { text-align: left; color: var(--muted-strong); font-weight: 600; padding: .6rem .7rem; border-bottom: 2px solid var(--line-strong); white-space: nowrap; }
+.panel-table td { padding: .65rem .7rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.panel-table tr:hover td { background: var(--bg-alt); }
+.panel-actions { display: flex; gap: .4rem; white-space: nowrap; }
+.btn-panel {
+  display: inline-block; border: 1px solid var(--line-strong); background: var(--card);
+  color: var(--ink-soft); border-radius: 999px; padding: .28rem .8rem;
+  font-size: .88rem; text-decoration: none; cursor: pointer; line-height: 1.4;
+}
+.btn-panel:hover { border-color: var(--accent); color: var(--ink); }
+.btn-panel.danger:hover { border-color: #b3261e; color: #b3261e; }
+.btn-panel.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn-panel.primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
+.pill { border-radius: 999px; padding: .08rem .6rem; font-size: .8rem; font-weight: 600; }
+.pill-on { background: rgba(70,100,142,.14); color: var(--accent-ink); }
+.pill-off { background: var(--bg-alt); color: var(--muted-strong); }
+.toggle-form { display: inline; margin: 0; }
+.toggle-form button { background: none; border: 0; padding: 0; cursor: pointer; }
+
+.panel-form .form-label { font-weight: 600; font-size: .94rem; }
+.panel-form .helptext, .panel-form .form-text { color: var(--muted-strong); font-size: .86rem; }
+.panel-form .errorlist { color: #b3261e; list-style: none; padding: 0; margin: .3rem 0 0; font-size: .9rem; }
+.panel-form textarea.font-monospace { font-size: .88rem; }
+.panel-login { max-width: 420px; margin: 6vh auto 0; }
+.detail-table { width: 100%; border-collapse: collapse; }
+.detail-table th { text-align: left; width: 220px; color: var(--muted-strong); font-weight: 600; padding: .55rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.detail-table td { padding: .55rem .7rem; border-bottom: 1px solid var(--line); word-break: break-word; white-space: pre-wrap; }
+.panel-toolbar { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin-bottom: 1.1rem; }
+.panel-toolbar .search-box { display: flex; gap: .5rem; margin-left: auto; }

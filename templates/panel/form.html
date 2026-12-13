@@ -1,0 +1,38 @@
+{% extends 'panel/base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1 class="panel-title">{{ title }}</h1>
+<p class="panel-sub">{% if instance %}Editing: <strong>{{ instance }}</strong>{% else %}Fill in the fields and save.{% endif %}</p>
+
+<div class="panel-box">
+  <form method="post" enctype="multipart/form-data" class="panel-form" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="row g-3">
+      {% for field in form %}
+      <div class="{% if field.field.widget.input_type == 'checkbox' %}col-md-4{% elif field.name in 'summary,description,message,overview,highlights,features,how_it_works,limitations,stack,tags,screenshots' %}col-12{% else %}col-md-6{% endif %}">
+        {% if field.field.widget.input_type == 'checkbox' %}
+        <div class="form-check mt-4">
+          {{ field }}
+          <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        </div>
+        {% else %}
+        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+        {{ field }}
+        {% endif %}
+        {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+        {{ field.errors }}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="mt-4 d-flex gap-2 flex-wrap">
+      <button type="submit" class="btn btn-ink">Save</button>
+      {% if table == 'profile' %}
+      <a class="btn-panel" href="{% url 'panel_dashboard' %}">Cancel</a>
+      {% else %}
+      <a class="btn-panel" href="{% url 'panel_list' table %}">Cancel</a>
+      {% endif %}
+    </div>
+  </form>
+</div>
+{% endblock %}

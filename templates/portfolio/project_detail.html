@@ -1,0 +1,167 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}{{ p.title }} | {{ profile.name }}{% endblock %}
+{% block description %}{{ p.summary|truncatechars:158 }}{% endblock %}
+{% block og_title %}{{ p.title }} | {{ profile.name }}{% endblock %}
+{% block main %}
+    <header class="page-hero detail-hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-atmosphere"></div>
+        <div class="hero-grid"></div>
+      </div>
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'project_list' %}">Projects</a></li>
+            <li aria-current="page">{{ p.title }}</li>
+          </ol>
+        </nav>
+        <div class="row align-items-center gy-5 gx-lg-5">
+          <div class="col-lg-5">
+            <p class="hero-label">{{ p.category.short_name }}{% if p.year %} <span>/</span> {{ p.year }}{% endif %}</p>
+            <h1 class="detail-title">{{ p.title }}</h1>
+            <p class="detail-lead">{% if p.needs_details %}<span class="todo">{{ p.summary }}</span>{% else %}{{ p.summary }}{% endif %}</p>
+            <div class="detail-actions tw-flex tw-flex-wrap tw-items-center tw-gap-3">
+              {% if p.repo_url %}<a class="btn btn-ink" href="{{ p.repo_url }}" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg> View code<span class="visually-hidden"> (opens in a new tab)</span></a>{% endif %}
+              {% if p.demo_url %}<a class="btn btn-line" href="{{ p.demo_url }}" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5h6v6M11.5 4.5l-7 7"/></svg> Live demo<span class="visually-hidden"> (opens in a new tab)</span></a>{% endif %}
+            </div>
+            <dl class="detail-facts">
+              <div><dt>Category</dt><dd><a href="{% url 'project_list' %}?category={{ p.category.slug }}">{{ p.category.name }}</a></dd></div>
+              {% if p.year %}<div><dt>Started</dt><dd>{{ p.year }}</dd></div>{% endif %}
+              {% if p.kind %}<div><dt>Type</dt><dd>{{ p.kind }}</dd></div>{% endif %}
+              {% if p.team %}<div><dt>Team</dt><dd>{{ p.team }}</dd></div>{% endif %}
+            </dl>
+          </div>
+          <div class="col-lg-7">
+            <div class="project detail-art">
+              {% if p.art %}
+              <figure class="project-art {{ p.art_class }}" data-art="{{ p.art }}">
+                <noscript><img src="{{ p.cover_url }}" alt="Illustration of how {{ p.title }} works" width="480" height="300"></noscript>
+              </figure>
+              {% else %}
+              <figure class="project-art art-cover">
+                <img src="{{ p.cover_url }}" alt="Illustration of how {{ p.title }} works" width="480" height="300">
+                <figcaption class="art-label">Illustration</figcaption>
+              </figure>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="detail-body">
+      <div class="container">
+        <div class="row gx-lg-5 gy-5">
+          <div class="col-lg-8">
+            {% if p.needs_details %}
+            <section class="detail-section" aria-labelledby="s-overview">
+              <h2 class="detail-h" id="s-overview">Overview</h2>
+              <div class="detail-todo">
+                <p><span class="todo">Details to be added</span></p>
+                <p>Add an overview, features and the tech stack for this project in the Django admin (Projects), then untick “Needs details”.</p>
+              </div>
+            </section>
+            {% elif p.overview %}
+            <section class="detail-section" aria-labelledby="s-overview" data-reveal>
+              <h2 class="detail-h" id="s-overview">Overview</h2>
+              {% for para in p.overview %}{% if forloop.first %}<p class="detail-intro">{{ para }}</p>{% else %}<p>{{ para }}</p>{% endif %}{% endfor %}
+            </section>
+            {% endif %}
+
+            {% if p.highlights %}
+            <section class="detail-section" aria-labelledby="s-numbers" data-reveal>
+              <h2 class="detail-h" id="s-numbers">Key numbers</h2>
+              <dl class="stat-grid">
+                {% for h in p.highlights %}<div class="stat"><dt class="stat-label">{{ h.label }}</dt><dd class="stat-value">{{ h.value }}</dd></div>{% endfor %}
+              </dl>
+            </section>
+            {% endif %}
+
+            {% if p.screenshots %}
+            <section class="detail-section" aria-labelledby="s-shots" data-reveal>
+              <h2 class="detail-h" id="s-shots">Screenshots</h2>
+              <p class="detail-sub">Real screenshots of the app, taken from the project's repository. Select one to see it full size.</p>
+              <div class="shots">
+                {% for s in p.screenshots %}
+                <figure class="shot">
+                  <a href="{% static s.src %}" target="_blank" rel="noopener" aria-label="Open full-size image: {{ s.caption|default:s.alt|default:'screenshot' }}">
+                    <img src="{% static s.src %}" alt="{{ s.alt|default:'' }}" loading="lazy" decoding="async">
+                  </a>
+                  {% if s.caption %}<figcaption>{{ s.caption }}</figcaption>{% endif %}
+                </figure>
+                {% endfor %}
+              </div>
+            </section>
+            {% endif %}
+
+            {% if p.features %}
+            <section class="detail-section" aria-labelledby="s-features" data-reveal>
+              <h2 class="detail-h" id="s-features">What it does</h2>
+              <ul class="checklist">{% for f in p.features %}<li>{{ f }}</li>{% endfor %}</ul>
+            </section>
+            {% endif %}
+
+            {% if p.how_it_works %}
+            <section class="detail-section" aria-labelledby="s-how" data-reveal>
+              <h2 class="detail-h" id="s-how">How it works</h2>
+              <ol class="steps">{% for s in p.how_it_works %}<li><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>{% endfor %}</ol>
+            </section>
+            {% endif %}
+
+            {% if p.limitations %}
+            <section class="detail-section" aria-labelledby="s-limits" data-reveal>
+              <h2 class="detail-h" id="s-limits">Limitations</h2>
+              <div class="note-panel"><ul>{% for l in p.limitations %}<li>{{ l }}</li>{% endfor %}</ul></div>
+            </section>
+            {% endif %}
+          </div>
+
+          <aside class="col-lg-4" aria-label="Project details">
+            <div class="side">
+              {% if p.stack %}
+              <div class="side-block">
+                <h2 class="side-title">Built with</h2>
+                <ul class="stack">{% for t in p.stack %}<li>{{ t }}</li>{% endfor %}</ul>
+              </div>
+              {% endif %}
+              <div class="side-block">
+                <h2 class="side-title">Links</h2>
+                <ul class="side-links">
+                  {% if p.repo_url %}<li><a href="{{ p.repo_url }}" target="_blank" rel="noopener"><span>Source code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5h6v6M11.5 4.5l-7 7"/></svg></a></li>{% endif %}
+                  {% if p.demo_url %}<li><a href="{{ p.demo_url }}" target="_blank" rel="noopener"><span>Live demo<span class="visually-hidden"> (opens in a new tab)</span></span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5h6v6M11.5 4.5l-7 7"/></svg></a></li>{% endif %}
+                  <li><a href="{% url 'project_list' %}?category={{ p.category.slug }}"><span>More in {{ p.category.short_name }}</span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
+                  <li><a href="{% url 'project_list' %}"><span>All projects</span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
+                </ul>
+              </div>
+              {% if p.credit %}
+              <div class="side-block">
+                <h2 class="side-title">Credits</h2>
+                <p class="side-credit">{{ p.credit }}</p>
+              </div>
+              {% endif %}
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    {% if related %}
+    <section class="detail-related" aria-labelledby="s-related">
+      <div class="container">
+        <h2 class="related-title" id="s-related">More projects</h2>
+        <div class="project-grid">
+          {% for p in related %}{% include 'portfolio/_project_card.html' with p=p %}{% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    <div class="container">
+      <nav class="pager" aria-label="Browse projects">
+        {% if prev_project %}<a class="pager-link pager-prev" href="{{ prev_project.get_absolute_url }}" rel="prev"><small><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>Previous project</small><span>{{ prev_project.title }}</span></a>{% else %}<span></span>{% endif %}
+        {% if next_project %}<a class="pager-link pager-next" href="{{ next_project.get_absolute_url }}" rel="next"><small>Next project<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></small><span>{{ next_project.title }}</span></a>{% else %}<span></span>{% endif %}
+      </nav>
+    </div>
+{% endblock %}
+{% block scripts %}{% if p.art %}<script src="{% static 'js/project-art.js' %}" defer></script>{% endif %}{% endblock %}

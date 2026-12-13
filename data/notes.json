@@ -1,0 +1,39 @@
+{
+  "_about": "Notes and files shown on notes.html. Add one with: python tools/add_note.py your-file.pdf  (it copies the file into assets/notes/ and adds an entry here). Entries marked \"sample\": true are placeholders: remove them, or just add your first real note and they go. Fields: title, description, category, tags, date (YYYY-MM-DD), file (path inside the site) or url (an outside link). After editing by hand, run: python tools/build_site.py",
+  "notes": [
+    {
+      "title": "Machine learning cheat sheet",
+      "description": "Sample entry. Replace it with your own file: python tools/add_note.py your-file.pdf",
+      "category": "Machine learning",
+      "tags": [
+        "cheat sheet",
+        "scikit-learn"
+      ],
+      "date": "2026-12-01",
+      "file": "assets/notes/sample-machine-learning-cheat-sheet.pdf",
+      "sample": true
+    },
+    {
+      "title": "Lecture slides",
+      "description": "Sample entry. Slides, PDFs, documents, images and zip files all work.",
+      "category": "Data science",
+      "tags": [
+        "slides"
+      ],
+      "date": "2026-11-20",
+      "file": "assets/notes/sample-lecture-slides.pptx",
+      "sample": true
+    },
+    {
+      "title": "Research paper",
+      "description": "Sample entry. You can also link to something published elsewhere with --url.",
+      "category": "Research",
+      "tags": [
+        "paper"
+      ],
+      "date": "2026-11-05",
+      "file": "assets/notes/sample-research-paper.pdf",
+      "sample": true
+    }
+  ]
+}

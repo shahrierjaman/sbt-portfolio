@@ -1,0 +1,1193 @@
+{
+  "categories": [
+    {
+      "id": "ai-ml",
+      "label": "AI and machine learning",
+      "short": "AI & ML",
+      "blurb": "Models, data analysis and the apps built around them."
+    },
+    {
+      "id": "web",
+      "label": "Web applications",
+      "short": "Web apps",
+      "blurb": "Django and server-side projects, plus a deployment guide."
+    },
+    {
+      "id": "tools",
+      "label": "Desktop apps and small tools",
+      "short": "Desktop & tools",
+      "blurb": "Python utilities, games and small desktop apps."
+    }
+  ],
+  "projects": [
+    {
+      "slug": "fake-news-detector",
+      "title": "Fake News Detector",
+      "category": "ai-ml",
+      "kind": "NLP · Explainable AI",
+      "year": 2026,
+      "featured": true,
+      "summary": "A fine-tuned DistilBERT classifier that labels news articles real or fake, then highlights the words that pushed each decision.",
+      "overview": [
+        "Paste a news article and the app returns a verdict with a confidence score. DistilBERT was fine-tuned on a dataset of about 45,000 labelled articles (80% for training, 20% held out for testing), and every prediction is explained with Integrated Gradients, so you can see which words pushed the result toward real or fake.",
+        "Alongside the model there are simple credibility checks (ALL-CAPS, heavy exclamation marks, sensationalist phrases), a performance dashboard, and word clouds that compare the vocabulary of real and fake articles."
+      ],
+      "highlights": [
+        {
+          "value": "~99%",
+          "label": "test accuracy on 8,980 held-out articles"
+        },
+        {
+          "value": "44,898",
+          "label": "articles in the dataset (21,417 real, 23,481 fake)"
+        },
+        {
+          "value": "~67M",
+          "label": "parameters in the fine-tuned DistilBERT model"
+        }
+      ],
+      "features": [
+        "Real or fake verdict with a softmax confidence score",
+        "Word-level explanation with Integrated Gradients (Captum): green words support real, red words support fake, darker means stronger",
+        "Rule-based credibility alerts for ALL-CAPS abuse, excessive exclamation marks and known sensationalist phrases",
+        "Performance dashboard with confusion matrix and per-class precision, recall and F1",
+        "Word clouds comparing real and fake training articles",
+        "Session history of every article analyzed"
+      ],
+      "how": [
+        {
+          "title": "Prepare the data",
+          "text": "Title and body are joined, URLs and HTML removed, text lowercased and whitespace normalized, then split 80/20 (stratified) into training and test sets."
+        },
+        {
+          "title": "Fine-tune DistilBERT",
+          "text": "distilbert-base-uncased is fine-tuned for up to three epochs with early stopping, AdamW, a 10% warm-up and a 512-token limit, on a Colab GPU."
+        },
+        {
+          "title": "Classify",
+          "text": "The app tokenizes the pasted article, runs the model and shows the softmax confidence for real and fake."
+        },
+        {
+          "title": "Explain",
+          "text": "Captum's LayerIntegratedGradients interpolates between a padding baseline and the real input over 50 steps and attributes the output to each token's embedding."
+        }
+      ],
+      "limits": [
+        "Trained on a single English-language dataset, so it may not carry over to other domains or languages.",
+        "A near-perfect score on one benchmark does not make the model infallible; suspicious articles should still be checked with fact-checkers.",
+        "Satire and opinion pieces can be misclassified."
+      ],
+      "stack": [
+        "Python",
+        "PyTorch",
+        "Transformers",
+        "Captum",
+        "scikit-learn",
+        "NLTK",
+        "pandas",
+        "Streamlit",
+        "Plotly",
+        "WordCloud"
+      ],
+      "tags": [
+        "NLP",
+        "DistilBERT",
+        "Explainable AI",
+        "Streamlit"
+      ],
+      "repo": "https://github.com/shahrierjaman/fake_real_news_detect",
+      "demo": "",
+      "art": "fake-news",
+      "screenshots": [],
+      "credit": "Dataset: Fake and Real News Dataset by Clément Bisaillon, on Kaggle. Model: DistilBERT from Hugging Face."
+    },
+    {
+      "slug": "whatsapp-chat-analyzer",
+      "title": "WhatsApp Chat Analyzer",
+      "category": "ai-ml",
+      "kind": "Data analysis · NLP",
+      "year": 2026,
+      "featured": true,
+      "summary": "Turns an exported WhatsApp chat into a dashboard of activity, sentiment, emoji use and a per-person engagement score.",
+      "overview": [
+        "Export a chat from WhatsApp, upload the .txt file, and the app builds an interactive dashboard from it: message, word, media and link counts, activity over time, a day-by-hour heatmap and a profile for each participant.",
+        "Beyond counting messages, it scores each person's engagement with a weighted formula and measures the emotional tone of messages with VADER sentiment analysis."
+      ],
+      "highlights": [
+        {
+          "value": "6",
+          "label": "weighted signals in the engagement score"
+        },
+        {
+          "value": "3",
+          "label": "sentiment classes per message: positive, neutral, negative"
+        }
+      ],
+      "features": [
+        "Chat statistics: total messages, words, media and links",
+        "Monthly and daily timelines as interactive line charts",
+        "Day-by-hour activity heatmap that shows weekly rhythm and peak times",
+        "Per-user profile: messages per day, average words per message, emoji, media and link ratios, night-time activity, busiest hour and day",
+        "Engagement score that ranks participants (30% total messages, 20% messages per day, 20% average words, 10% each for emoji, media and links)",
+        "Sentiment per message and average per user with VADER",
+        "Word cloud and emoji analytics: frequency table, usage pie chart and share per user"
+      ],
+      "how": [
+        {
+          "title": "Export and upload",
+          "text": "A chat is exported from WhatsApp without media and uploaded as a text file."
+        },
+        {
+          "title": "Parse and enrich",
+          "text": "Messages are split into date, time, user and text, then counted and labelled (media, links, emoji, sentiment)."
+        },
+        {
+          "title": "Choose a view",
+          "text": "The whole chat or a single participant can be selected before the analysis runs."
+        },
+        {
+          "title": "Explore",
+          "text": "Results appear as stat cards, timelines, a heatmap, the engagement leaderboard, sentiment charts, a word cloud and emoji charts."
+        }
+      ],
+      "limits": [],
+      "stack": [
+        "Python",
+        "Streamlit",
+        "pandas",
+        "Plotly",
+        "Matplotlib",
+        "Seaborn",
+        "NLTK (VADER)",
+        "WordCloud",
+        "URLExtract",
+        "emoji"
+      ],
+      "tags": [
+        "NLP",
+        "VADER",
+        "Plotly",
+        "Streamlit"
+      ],
+      "repo": "https://github.com/shahrierjaman/whatsapp_message_analysis_v1",
+      "demo": "https://whatsapp-message-analysis-v1.streamlit.app/",
+      "art": "chat-analyzer",
+      "screenshots": [
+        {
+          "src": "assets/img/projects/shots/whatsapp-chat-analyzer-1.webp",
+          "alt": "Dashboard with totals for messages, words, media and links.",
+          "caption": "Dashboard overview: totals for messages, words, media and links."
+        },
+        {
+          "src": "assets/img/projects/shots/whatsapp-chat-analyzer-2.webp",
+          "alt": "Two line charts: monthly message volume and daily message activity.",
+          "caption": "Monthly and daily message timelines."
+        },
+        {
+          "src": "assets/img/projects/shots/whatsapp-chat-analyzer-3.webp",
+          "alt": "Emoji usage table next to a donut chart of emoji share.",
+          "caption": "Emoji usage table and share chart."
+        }
+      ],
+      "credit": ""
+    },
+    {
+      "slug": "career-pilot-ai",
+      "title": "Career Pilot AI",
+      "category": "ai-ml",
+      "kind": "NLP · Career tools",
+      "year": 2026,
+      "featured": true,
+      "summary": "A multi-page assistant that reads a CV, scores it, finds the gap to a target role, and suggests a learning path and live job matches.",
+      "overview": [
+        "Career Pilot AI parses a resume (PDF or DOCX), pulls out contact details, sections, skills and experience, and scores it the way an applicant-tracking system would. It then compares those skills with a target role and shows what is missing.",
+        "From the gaps it builds a step-by-step learning roadmap, and it fetches live job listings that it ranks by how well they match the skills found in the CV."
+      ],
+      "highlights": [],
+      "features": [
+        "Resume parsing for PDF and DOCX: contact information, sections, years of experience, action verbs and quantified achievements",
+        "ATS-style score with a breakdown of what to improve",
+        "Skill extraction with SkillNER and a static skills list as a fallback",
+        "Skill-gap analysis against a target role, shown with radar charts and match bars",
+        "Learning roadmap that turns missing skills into an ordered plan",
+        "Job recommendations from live job APIs (Adzuna, Jooble, JSearch) with a match score",
+        "Career-readiness dashboard and a settings page for API keys and preferences"
+      ],
+      "how": [
+        {
+          "title": "Read the resume",
+          "text": "The uploaded file is parsed and cleaned, and the main sections, contact details and experience are identified."
+        },
+        {
+          "title": "Extract skills",
+          "text": "Skills are found with SkillNER and spaCy, falling back to a static taxonomy when SkillNER is not available."
+        },
+        {
+          "title": "Compare with a role",
+          "text": "Extracted skills are compared with the target role to show coverage, gaps and a readiness score."
+        },
+        {
+          "title": "Plan and match",
+          "text": "Gaps become a learning roadmap, and live job listings are scored against the CV skills."
+        }
+      ],
+      "limits": [],
+      "stack": [
+        "Python",
+        "Streamlit",
+        "spaCy",
+        "SkillNER",
+        "pdfplumber",
+        "python-docx",
+        "RapidFuzz",
+        "pandas",
+        "NumPy",
+        "Plotly"
+      ],
+      "tags": [
+        "Resume analysis",
+        "Skill gap",
+        "Job matching",
+        "Streamlit"
+      ],
+      "repo": "https://github.com/shahrierjaman/CareerPilotAI",
+      "demo": "",
+      "art": "career-pilot",
+      "screenshots": [],
+      "credit": ""
+    },
+    {
+      "slug": "ml-model-playground",
+      "title": "Machine Learning Model Playground",
+      "category": "ai-ml",
+      "kind": "Machine learning · Tooling",
+      "year": 2026,
+      "featured": true,
+      "summary": "A no-code workspace to upload a dataset, explore it, build a preprocessing pipeline, train and compare models, and see why they predict what they do.",
+      "overview": [
+        "The playground walks through a full experiment on one dataset: upload a CSV, validate and explore it, choose a target, set up preprocessing, train a model and compare it with others, then open it up with explainability.",
+        "It is built around habits that matter in practice: comparing against a baseline, checking for overfitting and looking at why a model made a prediction."
+      ],
+      "highlights": [],
+      "features": [
+        "Dataset page with validation: missing values, duplicates, constant columns, data types and memory use",
+        "EDA: summary statistics with skewness and kurtosis, correlation heatmap, IQR outlier checks and target and class-balance views",
+        "Preprocessing pipeline builder: missing-value strategy, encoding, scaling, feature selection, rare-category threshold and test size",
+        "Classification and regression models to train from the same interface",
+        "Evaluation against a dummy baseline, ROC AUC for binary tasks, learning curves and overfitting detection",
+        "Model comparison dashboard that ranks the trained models",
+        "Explainability: feature importance and SHAP plots, including a single data point"
+      ],
+      "how": [
+        {
+          "title": "Upload and validate",
+          "text": "A CSV is loaded, checked for quality problems and given a target column and task type."
+        },
+        {
+          "title": "Explore",
+          "text": "Distributions, correlations, outliers and class balance are shown across tabs before any modeling."
+        },
+        {
+          "title": "Build the pipeline",
+          "text": "Imputation, encoding, scaling and feature selection are chosen in the interface and summarized as a pipeline."
+        },
+        {
+          "title": "Train, compare, explain",
+          "text": "Models are trained and scored against a baseline, compared in a dashboard, and explained with SHAP."
+        }
+      ],
+      "limits": [],
+      "stack": [
+        "Python",
+        "Streamlit",
+        "scikit-learn",
+        "pandas",
+        "NumPy",
+        "SciPy",
+        "statsmodels",
+        "SHAP",
+        "Matplotlib",
+        "Seaborn",
+        "category-encoders",
+        "joblib"
+      ],
+      "tags": [
+        "Model comparison",
+        "Preprocessing",
+        "SHAP",
+        "Streamlit"
+      ],
+      "repo": "https://github.com/shahrierjaman/Machine_Learning_Model_Playground",
+      "demo": "https://machine-learning-model-playground.streamlit.app/",
+      "art": "model-playground",
+      "screenshots": [
+        {
+          "src": "assets/img/projects/shots/ml-model-playground-1.webp",
+          "alt": "Start page of the playground with the workflow listed in the sidebar.",
+          "caption": "Start page with the workflow steps in the sidebar."
+        },
+        {
+          "src": "assets/img/projects/shots/ml-model-playground-2.webp",
+          "alt": "Preprocessing pipeline builder with configuration summary.",
+          "caption": "Preprocessing pipeline builder and its configuration summary."
+        },
+        {
+          "src": "assets/img/projects/shots/ml-model-playground-3.webp",
+          "alt": "Correlation heatmap of the Iris dataset in the EDA page.",
+          "caption": "Correlation heatmap in the EDA page (Iris dataset as the example)."
+        },
+        {
+          "src": "assets/img/projects/shots/ml-model-playground-4.webp",
+          "alt": "Model comparison dashboard with a performance table and bar chart.",
+          "caption": "Model comparison dashboard: performance table, best model and chart."
+        }
+      ],
+      "credit": ""
+    },
+    {
+      "slug": "movie-recommender",
+      "title": "Hybrid Movie Recommendation System",
+      "category": "ai-ml",
+      "kind": "Recommender system",
+      "year": 2026,
+      "featured": true,
+      "summary": "Recommends films by blending how similar their descriptions, cast and keywords are with how popular they are.",
+      "overview": [
+        "Pick a film and the app returns five recommendations. Each film becomes a text profile built from its overview, genres, keywords, top three actors and director, which is converted to TF-IDF vectors and compared with cosine similarity.",
+        "The final score is 70% content similarity and 30% normalized popularity, so close matches are favored but well-known films can edge ahead of obscure ones. It is built on the TMDB 5000 dataset, and posters come from the TMDB API."
+      ],
+      "highlights": [
+        {
+          "value": "70 / 30",
+          "label": "weighting of content similarity to popularity"
+        },
+        {
+          "value": "5,000",
+          "label": "TF-IDF features"
+        },
+        {
+          "value": "Top 5",
+          "label": "films returned for each selection"
+        }
+      ],
+      "features": [
+        "Dropdown to choose a film and one click to get recommendations",
+        "Recommendation cards with poster, title, director, top three actors and a match percentage",
+        "Text profile per film built from overview, genres, keywords, cast and director, stemmed with the Porter stemmer",
+        "Hybrid score: 70% content similarity plus 30% normalized popularity"
+      ],
+      "how": [
+        {
+          "title": "Build a profile",
+          "text": "Overview, genres, keywords, top three actors and director are cleaned, joined into one text and stemmed."
+        },
+        {
+          "title": "Vectorize",
+          "text": "TF-IDF with 5,000 features turns each profile into a vector, and cosine similarity gives a film-to-film similarity matrix."
+        },
+        {
+          "title": "Blend with popularity",
+          "text": "Similarity to the chosen film is combined with normalized popularity, 70% to 30%."
+        },
+        {
+          "title": "Show the top five",
+          "text": "The app fetches posters from TMDB and shows the five best-scoring films as cards."
+        }
+      ],
+      "limits": [],
+      "stack": [
+        "Python",
+        "Streamlit",
+        "pandas",
+        "scikit-learn",
+        "NLTK",
+        "TMDB API"
+      ],
+      "tags": [
+        "Recommender",
+        "TF-IDF",
+        "Cosine similarity",
+        "Streamlit"
+      ],
+      "repo": "https://github.com/shahrierjaman/movie-recommender",
+      "demo": "",
+      "art": "movie-recommender",
+      "screenshots": [
+        {
+          "src": "assets/img/projects/shots/movie-recommender-1.webp",
+          "alt": "Home screen with a movie dropdown and a recommend button.",
+          "caption": "Home screen with the movie selector."
+        },
+        {
+          "src": "assets/img/projects/shots/movie-recommender-2.webp",
+          "alt": "Five recommendation cards with posters, directors, actors and match percentages.",
+          "caption": "Five recommendations as cards, each with director, actors and match percentage."
+        }
+      ],
+      "credit": "This product uses the TMDB API but is not endorsed or certified by TMDB."
+    },
+    {
+      "slug": "sentiment-scope",
+      "title": "SentimentScope",
+      "category": "ai-ml",
+      "kind": "NLP · Text classification",
+      "year": 2026,
+      "featured": true,
+      "summary": "A movie-review sentiment classifier that shows its confidence, the words it weighs most, and how it performs on held-out data.",
+      "overview": [
+        "SentimentScope classifies a pasted movie review as positive or negative and shows how confident the model is. A scikit-learn pipeline (TF-IDF features and a linear classifier) was trained offline and is loaded into a Streamlit app.",
+        "The app also opens the model up: it lists the words with the strongest positive and negative weights, shows metrics and a confusion matrix on the test set, and draws word clouds for each class."
+      ],
+      "highlights": [
+        {
+          "value": "89.3%",
+          "label": "test accuracy"
+        },
+        {
+          "value": "10,000",
+          "label": "held-out test samples, balanced 5,000 / 5,000"
+        }
+      ],
+      "features": [
+        "Text area for any review, with example reviews to try",
+        "Positive or negative verdict with a confidence reading",
+        "Most influential words, taken from the model's coefficients",
+        "Performance view with accuracy, precision, recall and a confusion matrix on the test set",
+        "Word clouds for positive and negative text",
+        "History of the predictions made in the session",
+        "Text cleaning with NLTK stopword removal and WordNet lemmatization"
+      ],
+      "how": [
+        {
+          "title": "Clean the text",
+          "text": "Reviews are lowercased, stripped of stopwords and lemmatized with NLTK."
+        },
+        {
+          "title": "Vectorize and classify",
+          "text": "A TF-IDF vectorizer and a linear classifier sit in one scikit-learn pipeline, saved with joblib."
+        },
+        {
+          "title": "Explain the model",
+          "text": "The classifier's coefficients are sorted to show which words push toward positive or negative."
+        }
+      ],
+      "limits": [
+        "Two classes only: there is no neutral label, so mixed reviews are forced into positive or negative."
+      ],
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "NLTK",
+        "pandas",
+        "Plotly",
+        "WordCloud",
+        "Streamlit"
+      ],
+      "tags": [
+        "NLP",
+        "TF-IDF",
+        "Classification",
+        "Streamlit"
+      ],
+      "repo": "https://github.com/shahrierjaman/sentiment_analysis",
+      "demo": "",
+      "art": "sentiment-scope",
+      "screenshots": [],
+      "credit": ""
+    },
+    {
+      "slug": "spam-detector",
+      "title": "Spam Detector Pro",
+      "category": "ai-ml",
+      "kind": "NLP · Text classification",
+      "year": 2026,
+      "featured": false,
+      "summary": "Classifies SMS and email messages as spam or not spam with TF-IDF features and Multinomial Naive Bayes, deployed as a Streamlit app.",
+      "overview": [
+        "An end-to-end spam filter: messages are cleaned with NLTK (lowercasing, tokenizing, removing special characters and stopwords, Porter stemming), turned into TF-IDF vectors with 3,000 features and classified.",
+        "Three Naive Bayes variants were compared on accuracy, precision and the confusion matrix. Multinomial Naive Bayes had the best overall results and was saved for the app."
+      ],
+      "highlights": [
+        {
+          "value": "3,000",
+          "label": "TF-IDF features"
+        },
+        {
+          "value": "3",
+          "label": "Naive Bayes variants compared"
+        }
+      ],
+      "features": [
+        "Paste an SMS or email and get a spam or not-spam result",
+        "NLTK preprocessing: lowercase, tokenize, remove special characters and stopwords, Porter stemming",
+        "TF-IDF vectorizer capped at 3,000 features",
+        "Model comparison across Gaussian, Multinomial and Bernoulli Naive Bayes, judged by accuracy and precision"
+      ],
+      "how": [],
+      "limits": [],
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "NLTK",
+        "NumPy",
+        "Streamlit"
+      ],
+      "tags": [
+        "NLP",
+        "Naive Bayes",
+        "TF-IDF",
+        "Streamlit"
+      ],
+      "repo": "https://github.com/shahrierjaman/spam-detector-app",
+      "demo": "https://spam-detector-app-sbt.streamlit.app/",
+      "screenshots": [],
+      "credit": ""
+    },
+    {
+      "slug": "career-match-ai",
+      "title": "CareerMatch AI",
+      "category": "ai-ml",
+      "kind": "NLP · Semantic search",
+      "year": 2026,
+      "featured": false,
+      "summary": "Ranks job roles for a set of skills, typed in or taken from a CV, using sentence-embedding similarity instead of keyword matching.",
+      "overview": [
+        "CareerMatch AI takes a list of skills, either typed in or extracted from an uploaded CV, and ranks the most relevant job roles from a database. Both the skills and each job's required skills are encoded into the same embedding space with all-MiniLM-L6-v2, so phrases like data wrangling and data manipulation count as close even though the words differ.",
+        "Matches are scored with cosine similarity and shown as ranked job cards with match bars, highlighted matching skills and a comparison chart."
+      ],
+      "highlights": [],
+      "features": [
+        "Skills entered as comma-separated text, or uploaded as a CV (PDF, DOCX or TXT) and extracted automatically",
+        "Semantic matching with all-MiniLM-L6-v2 embeddings and cosine similarity",
+        "Ranked job cards with animated match-score bars and highlighted matched skills",
+        "Plotly bar chart comparing the top matches",
+        "Category filter, adjustable result count (3 to 10) and CSV export",
+        "Model and data cached after the first load, so repeat searches are instant"
+      ],
+      "how": [],
+      "limits": [],
+      "stack": [
+        "Python",
+        "Streamlit",
+        "Sentence-Transformers",
+        "scikit-learn",
+        "pandas",
+        "NumPy",
+        "Plotly",
+        "pdfplumber",
+        "python-docx"
+      ],
+      "tags": [
+        "Sentence-BERT",
+        "Semantic search",
+        "Streamlit"
+      ],
+      "repo": "https://github.com/shahrierjaman/careerMatch_AI",
+      "demo": "",
+      "screenshots": [],
+      "credit": ""
+    },
+    {
+      "slug": "recruit-iq",
+      "title": "RecruitIQ",
+      "category": "ai-ml",
+      "kind": "NLP · Resume screening",
+      "year": 2026,
+      "featured": false,
+      "summary": "Screens and ranks resumes against a job description with a hybrid score that mixes TF-IDF keyword overlap and Sentence-BERT meaning.",
+      "overview": [
+        "RecruitIQ automates the first pass of resume screening. Resumes (PDF, DOCX or TXT) are compared with a target job description using two measures: TF-IDF cosine similarity for keyword and phrase overlap, and Sentence-BERT similarity for meaning and context.",
+        "The final score is a weighted blend, 0.4 TF-IDF and 0.6 Sentence-BERT by default and adjustable with a slider. Each candidate also gets a tier: Excellent (75% and above), Good (55 to 74%) or Partial (35 to 54%)."
+      ],
+      "highlights": [
+        {
+          "value": "40 / 60",
+          "label": "default TF-IDF to Sentence-BERT weighting"
+        },
+        {
+          "value": "75%+",
+          "label": "score needed for an Excellent match"
+        }
+      ],
+      "features": [
+        "Multi-format resume upload (PDF, DOCX, TXT) and batch screening with a progress bar",
+        "Hybrid scoring that combines keyword-level TF-IDF with semantic Sentence-BERT similarity",
+        "Weights adjustable from a sidebar slider",
+        "Ranked candidate cards with gold, silver and bronze badges, score breakdowns and progress bars",
+        "Bar, line and radar charts, minimum-score filter and a top-N control",
+        "CSV export of the ranked table, and a fallback when no pre-trained artifacts are present"
+      ],
+      "how": [],
+      "limits": [],
+      "stack": [
+        "Python",
+        "Streamlit",
+        "scikit-learn",
+        "Sentence-Transformers",
+        "PyTorch",
+        "PyPDF2",
+        "python-docx",
+        "pandas",
+        "NumPy",
+        "Plotly",
+        "joblib"
+      ],
+      "tags": [
+        "TF-IDF",
+        "Sentence-BERT",
+        "Ranking",
+        "Streamlit"
+      ],
+      "repo": "https://github.com/shahrierjaman/recruitIQ",
+      "demo": "",
+      "screenshots": [],
+      "credit": ""
+    },
+    {
+      "slug": "deepfake-guard",
+      "title": "DeepfakeGuard",
+      "category": "ai-ml",
+      "kind": "Deep learning · Django",
+      "year": 2025,
+      "featured": false,
+      "summary": "A Django platform for investigating suspected deepfakes: users upload images or videos, a trained detector scores them, and investigators manage cases.",
+      "overview": [
+        "DeepfakeGuard pairs a deepfake detector with a case-management web app. The stated aim is an AI-driven system that detects deepfake content and digital identity fraud, to strengthen cybersecurity and limit the misuse of AI-generated media.",
+        "Users upload media for analysis and flag content. Investigators and administrators work from separate dashboards with case priority, status and assignment, analysis history, notifications and user management. The detector is a Keras model built on Xception with transfer learning and a 224 by 224 input, trained in a Colab notebook that is included in the repository."
+      ],
+      "highlights": [
+        {
+          "value": "224 × 224",
+          "label": "input size of the Xception-based model"
+        }
+      ],
+      "features": [
+        "Role-based access for general users, investigators and administrators, each with its own dashboard",
+        "Media upload (images and video) with an analysis result for each file",
+        "Case management with priority, status and assignment",
+        "Content flagging, analysis history and notifications",
+        "Xception-based classifier trained in a notebook and saved as a Keras model"
+      ],
+      "how": [],
+      "limits": [
+        "Video is checked by analyzing a sampled frame rather than the whole clip."
+      ],
+      "stack": [
+        "Python",
+        "Django",
+        "TensorFlow / Keras",
+        "Xception",
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "tags": [
+        "Deep learning",
+        "Xception",
+        "Django"
+      ],
+      "repo": "https://github.com/shahrierjaman/deepfakeGuard",
+      "demo": "",
+      "screenshots": [],
+      "credit": ""
+    },
+    {
+      "slug": "obe-management",
+      "title": "OBE Management System",
+      "category": "web",
+      "kind": "Django · Education",
+      "year": null,
+      "featured": false,
+      "summary": "A Django system for Outcome-Based Education that links program and course outcomes to what students achieve, with role-based dashboards.",
+      "overview": [
+        "The OBE Management System helps a university manage Outcome-Based Education: programs and their outcomes, courses and their learning outcomes, and how each student is doing against them. It is a Django application with separate roles for the dean, the program controller and instructors.",
+        "Program and course changes are stored as versions so edits can be traced, course learning outcomes are mapped to program outcomes, and course data can be brought in from Excel tally sheets."
+      ],
+      "highlights": [],
+      "features": [
+        "Role-based access for dean, program controller and instructor",
+        "Program and course management with version snapshots",
+        "Course learning outcomes mapped to program learning outcomes, with learning-domain tracking",
+        "Course offerings with bulk upload of tally sheets",
+        "Dashboards with an activity feed"
+      ],
+      "how": [],
+      "limits": [],
+      "stack": [
+        "Python",
+        "Django",
+        "Tailwind CSS",
+        "JavaScript"
+      ],
+      "tags": [
+        "Django",
+        "Education",
+        "Role-based access"
+      ],
+      "repo": "",
+      "demo": "",
+      "screenshots": [],
+      "credit": ""
+    },
+    {
+      "slug": "obe-software",
+      "title": "OBE Software",
+      "category": "web",
+      "kind": "Django · Work in progress",
+      "year": 2026,
+      "featured": false,
+      "summary": "A Django app for defining program outcomes, mapping them to courses and cohorts, and following them through each instructor's course offerings.",
+      "overview": [
+        "OBE Software helps program controllers define a program's mission and vision, its Program Educational Objectives (PEOs) and Program Learning Outcomes (PLOs), map PEOs to PLOs, and manage courses and cohorts.",
+        "It is a work in progress and a team project with two contributors. Program data is stored in SQLite through the Django ORM, with version history kept for each program change."
+      ],
+      "highlights": [],
+      "features": [
+        "Program management: mission and vision, PEOs, PLOs and a PEO to PLO mapping matrix, with version history for each change",
+        "Course management: create and edit courses and map them to programs",
+        "Cohort management: create cohorts, bulk-upload students from Excel and manage sections",
+        "Instructor dashboard with tabs for course offerings, such as attendance, assessments and outcome mapping",
+        "Built-in rich-text editor for objective and outcome descriptions",
+        "PLO import presets for ABET and BAETE accreditation templates"
+      ],
+      "how": [],
+      "limits": [
+        "Work in progress: authentication uses demo users, and the production database is not finalised yet."
+      ],
+      "stack": [
+        "Python",
+        "Django",
+        "openpyxl",
+        "Pillow",
+        "JavaScript",
+        "Tailwind CSS"
+      ],
+      "tags": [
+        "Django",
+        "Education",
+        "Excel import"
+      ],
+      "repo": "https://github.com/shahrierjaman/obeSys",
+      "demo": "",
+      "team": "Team project, two contributors",
+      "screenshots": [],
+      "credit": ""
+    },
+    {
+      "slug": "django-weather-app",
+      "title": "Django Weather App",
+      "category": "web",
+      "kind": "Django · API",
+      "year": 2025,
+      "featured": false,
+      "summary": "A small Django app that shows the current weather for any city using the OpenWeather API.",
+      "overview": [
+        "Enter a city name and the app shows the temperature, a description, the weather icon, the city and the date. The logic lives in one Django view that calls the OpenWeather API and renders the result in a template."
+      ],
+      "highlights": [],
+      "features": [
+        "Search the weather by city name",
+        "Shows temperature, description, city, icon and date",
+        "Minimal interface",
+        "Data from the OpenWeather API"
+      ],
+      "how": [],
+      "limits": [],
+      "stack": [
+        "Python",
+        "Django",
+        "OpenWeather API",
+        "HTML",
+        "CSS"
+      ],
+      "tags": [
+        "Django",
+        "REST API",
+        "OpenWeather"
+      ],
+      "repo": "https://github.com/shahrierjaman/simple-weather-app-with-django",
+      "demo": "",
+      "screenshots": [],
+      "credit": ""
+    },
+    {
+      "slug": "php-docker-deploy",
+      "title": "PHP, MySQL and Docker Deployment Guide",
+      "category": "web",
+      "kind": "Docker · Deployment",
+      "year": 2025,
+      "featured": false,
+      "summary": "A step-by-step guide and demo project for running PHP and MySQL in Docker on Windows and deploying it to Render with a MySQL database on Railway.",
+      "overview": [
+        "This repository is a setup guide with a demo project. It covers installing Docker Desktop on Windows, writing a PHP front end and database connection, containerizing the app and its MySQL database, and running everything locally with Docker Compose.",
+        "The second half deploys the same project: the PHP container goes to Render, and the MySQL database is hosted on Railway and connected through environment variables."
+      ],
+      "highlights": [],
+      "features": [
+        "Project structure and install steps for Docker Desktop and WSL 2",
+        "PHP front end and a database connection file",
+        "Separate Dockerfiles for PHP and MySQL, an init.sql script and a docker-compose.yml",
+        "Running the stack locally with Docker",
+        "Deploying to Render and setting up MySQL on Railway with environment variables"
+      ],
+      "how": [],
+      "limits": [],
+      "stack": [
+        "PHP",
+        "MySQL",
+        "Docker",
+        "Docker Compose",
+        "Render",
+        "Railway"
+      ],
+      "tags": [
+        "Docker",
+        "PHP",
+        "MySQL",
+        "Render"
+      ],
+      "repo": "https://github.com/shahrierjaman/demo-project-deploy",
+      "demo": "",
+      "screenshots": [],
+      "credit": ""
+    },
+    {
+      "slug": "hostel-finder-bd",
+      "title": "Hostel Finder BD",
+      "category": "web",
+      "kind": "Web application",
+      "year": null,
+      "featured": false,
+      "summary": "Description to be added.",
+      "overview": [],
+      "highlights": [],
+      "features": [],
+      "how": [],
+      "limits": [],
+      "stack": [],
+      "tags": [],
+      "repo": "",
+      "demo": "",
+      "screenshots": [],
+      "credit": "",
+      "needs_details": true
+    },
+    {
+      "slug": "video-audio-extractor",
+      "title": "Video to Audio Extractor",
+      "category": "tools",
+      "kind": "Desktop app",
+      "year": 2025,
+      "featured": false,
+      "summary": "A desktop app that extracts the audio track from a video file and saves it as an MP3.",
+      "overview": [
+        "A Tkinter and ttkbootstrap desktop app: choose a video, choose an output folder and extract the audio as MP3. The work runs in a background thread so the window stays responsive, with a progress bar and status messages."
+      ],
+      "highlights": [],
+      "features": [
+        "Modern interface built with ttkbootstrap",
+        "Supports common video formats (.mp4, .mkv, .avi, .mov)",
+        "Output folder selection and MP3 export",
+        "Non-blocking interface using threading",
+        "Progress bar and status messages"
+      ],
+      "how": [],
+      "limits": [],
+      "stack": [
+        "Python",
+        "Tkinter",
+        "ttkbootstrap",
+        "MoviePy"
+      ],
+      "tags": [
+        "Tkinter",
+        "MoviePy",
+        "Desktop"
+      ],
+      "repo": "https://github.com/shahrierjaman/extract-audio-from-video",
+      "demo": "",
+      "screenshots": [],
+      "credit": ""
+    },
+    {
+      "slug": "qr-code-generator",
+      "title": "QR Code Generator",
+      "category": "tools",
+      "kind": "Desktop app",
+      "year": 2024,
+      "featured": false,
+      "summary": "A desktop app that turns any text or link into a QR code and shows it in the window.",
+      "overview": [
+        "Type some text, press the button and the QR code appears in the same window. The app uses the qrcode library, Pillow for the image and ttkbootstrap for a modern Tkinter theme."
+      ],
+      "highlights": [],
+      "features": [
+        "Single text field and one-click generation",
+        "QR code drawn in dark gray on white and resized to 300 by 300 pixels",
+        "Themed interface with ttkbootstrap"
+      ],
+      "how": [],
+      "limits": [],
+      "stack": [
+        "Python",
+        "Tkinter",
+        "ttkbootstrap",
+        "qrcode",
+        "Pillow"
+      ],
+      "tags": [
+        "Tkinter",
+        "QR code",
+        "Desktop"
+      ],
+      "repo": "https://github.com/shahrierjaman/QR_code_Two",
+      "demo": "",
+      "screenshots": [],
+      "credit": ""
+    },
+    {
+      "slug": "desktop-weather-app",
+      "title": "Desktop Weather App",
+      "category": "tools",
+      "kind": "Desktop app · API",
+      "year": 2024,
+      "featured": false,
+      "summary": "A Tkinter app that shows the current weather for a city using the OpenWeatherMap API.",
+      "overview": [
+        "Type a city and press search: the app calls OpenWeatherMap, converts the temperature from Kelvin to Celsius and shows the weather icon, temperature, description, city and country code. Unknown cities are handled with an error message."
+      ],
+      "highlights": [],
+      "features": [
+        "Weather lookup by city name",
+        "Icon, temperature in Celsius, description, city and country code",
+        "Error handling for cities that are not found"
+      ],
+      "how": [],
+      "limits": [],
+      "stack": [
+        "Python",
+        "Tkinter",
+        "ttkbootstrap",
+        "Requests",
+        "Pillow",
+        "OpenWeatherMap API"
+      ],
+      "tags": [
+        "Tkinter",
+        "REST API",
+        "Desktop"
+      ],
+      "repo": "https://github.com/shahrierjaman/Simple-Weather-App",
+      "demo": "",
+      "screenshots": [],
+      "credit": ""
+    },
+    {
+      "slug": "tic-tac-toe",
+      "title": "Tic-Tac-Toe",
+      "category": "tools",
+      "kind": "Game",
+      "year": 2024,
+      "featured": false,
+      "summary": "A two-player Tic-Tac-Toe game in Tkinter with a random first player, a turn label and a reset button.",
+      "overview": [
+        "A classic two-player game on a 3 by 3 grid of buttons. A label shows whose turn it is, a random player starts, and after every move the game checks rows, columns and diagonals for a winner or a tie."
+      ],
+      "highlights": [],
+      "features": [
+        "Random starting player and a label showing whose turn it is",
+        "Winner and tie detection across rows, columns and diagonals",
+        "Reset button to start a new game"
+      ],
+      "how": [],
+      "limits": [],
+      "stack": [
+        "Python",
+        "Tkinter"
+      ],
+      "tags": [
+        "Tkinter",
+        "Game",
+        "Python"
+      ],
+      "repo": "https://github.com/shahrierjaman/Tic-Tac-Toe",
+      "demo": "",
+      "screenshots": [],
+      "credit": ""
+    },
+    {
+      "slug": "calculator",
+      "title": "Calculator 2.0",
+      "category": "tools",
+      "kind": "Desktop app",
+      "year": 2024,
+      "featured": false,
+      "summary": "A Tkinter calculator that works with on-screen buttons and with the keyboard.",
+      "overview": [
+        "An updated version of an earlier calculator. It accepts keyboard input as well as button clicks, and evaluates the expression with Python's built-in eval."
+      ],
+      "highlights": [],
+      "features": [
+        "On-screen keypad and keyboard input",
+        "Custom colors and large display font",
+        "Expression evaluation with Python's eval"
+      ],
+      "how": [],
+      "limits": [],
+      "stack": [
+        "Python",
+        "Tkinter"
+      ],
+      "tags": [
+        "Tkinter",
+        "Desktop",
+        "Python"
+      ],
+      "repo": "https://github.com/shahrierjaman/calculator_2.0",
+      "demo": "",
+      "screenshots": [],
+      "credit": ""
+    },
+    {
+      "slug": "snake-game",
+      "title": "Snake Game",
+      "category": "tools",
+      "kind": "Game",
+      "year": 2024,
+      "featured": false,
+      "summary": "A classic Snake game in Pygame with sound effects and a saved high score.",
+      "overview": [
+        "A simple Snake game built with Pygame. It has a start screen and a game-over screen, three sound effects (before the game starts, when the snake eats and when the game ends), random food placement and a high score saved to a file."
+      ],
+      "highlights": [],
+      "features": [
+        "Start screen and game-over screen",
+        "Three different sound effects",
+        "Food placed at random positions",
+        "High score stored in a file between sessions"
+      ],
+      "how": [],
+      "limits": [],
+      "stack": [
+        "Python",
+        "Pygame"
+      ],
+      "tags": [
+        "Pygame",
+        "Game",
+        "Python"
+      ],
+      "repo": "https://github.com/shahrierjaman/Snake_Game",
+      "demo": "",
+      "screenshots": [],
+      "credit": ""
+    },
+    {
+      "slug": "spelling-checker",
+      "title": "Spelling Checker",
+      "category": "tools",
+      "kind": "Desktop app · NLP",
+      "year": 2024,
+      "featured": false,
+      "summary": "A small desktop tool that checks whether a word or sentence is spelled correctly, using TextBlob.",
+      "overview": [
+        "Type a word or a sentence, press check, and the app tells you whether the spelling is right. The interface is built with Tkinter and the correction is done by TextBlob."
+      ],
+      "highlights": [],
+      "features": [
+        "Checks a single word or a whole sentence",
+        "Simple Tkinter interface with a check button"
+      ],
+      "how": [],
+      "limits": [],
+      "stack": [
+        "Python",
+        "Tkinter",
+        "TextBlob"
+      ],
+      "tags": [
+        "Tkinter",
+        "TextBlob",
+        "NLP"
+      ],
+      "repo": "https://github.com/shahrierjaman/Spelling_Cheaker",
+      "demo": "",
+      "screenshots": [],
+      "credit": ""
+    },
+    {
+      "slug": "color-maker",
+      "title": "Color Maker",
+      "category": "tools",
+      "kind": "Desktop app",
+      "year": 2024,
+      "featured": false,
+      "summary": "Mix your own color with three slider bars and read off its hex value.",
+      "overview": [
+        "A small Tkinter app for making a color: three scale bars set the color and the app shows the resulting hex value."
+      ],
+      "highlights": [],
+      "features": [
+        "Three scale bars to mix a color",
+        "Hex value of the color shown"
+      ],
+      "how": [],
+      "limits": [],
+      "stack": [
+        "Python",
+        "Tkinter"
+      ],
+      "tags": [
+        "Tkinter",
+        "Desktop",
+        "Python"
+      ],
+      "repo": "https://github.com/shahrierjaman/python_colerMaker",
+      "demo": "",
+      "screenshots": [],
+      "credit": ""
+    },
+    {
+      "slug": "speak",
+      "title": "Speak 1.0",
+      "category": "tools",
+      "kind": "Project",
+      "year": null,
+      "featured": false,
+      "summary": "Description to be added.",
+      "overview": [],
+      "highlights": [],
+      "features": [],
+      "how": [],
+      "limits": [],
+      "stack": [],
+      "tags": [],
+      "repo": "",
+      "demo": "",
+      "screenshots": [],
+      "credit": "",
+      "needs_details": true
+    },
+    {
+      "slug": "notepad",
+      "title": "Notepad",
+      "category": "tools",
+      "kind": "Project",
+      "year": null,
+      "featured": false,
+      "summary": "Description to be added.",
+      "overview": [],
+      "highlights": [],
+      "features": [],
+      "how": [],
+      "limits": [],
+      "stack": [],
+      "tags": [],
+      "repo": "",
+      "demo": "",
+      "screenshots": [],
+      "credit": "",
+      "needs_details": true
+    }
+  ]
+}

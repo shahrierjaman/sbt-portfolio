@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Page not found | {{ profile.name }}{% endblock %}
+{% block main %}
+    <section class="page-hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-atmosphere"></div>
+        <div class="hero-grid"></div>
+      </div>
+      <div class="container">
+        <p class="hero-label">404</p>
+        <h1 class="page-title">Page not found</h1>
+        <p class="page-lead">That page does not exist — it may have moved when the site moved to Django.</p>
+        <p><a class="btn btn-ink" href="{% url 'home' %}">Go home</a>
+           <a class="btn btn-line" href="{% url 'project_list' %}">Browse projects</a></p>
+      </div>
+    </section>
+{% endblock %}

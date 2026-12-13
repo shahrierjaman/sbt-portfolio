@@ -1,0 +1,49 @@
+/* Preloader: same light theme, accent blues, Sora/Inter as the site.
+   Only shown when JavaScript is running (html.js), so no-JS visitors
+   and search engines see the page immediately. */
+.preloader { display: none; }
+html.js .preloader {
+  position: fixed; inset: 0; z-index: 2000;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(60rem 30rem at 50% 38%, rgba(168,185,206,.20), transparent 65%),
+    var(--bg, #f7f8f6);
+  opacity: 1; visibility: visible;
+  transition: opacity .55s var(--ease, ease), visibility .55s;
+}
+html.js .preloader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+html.is-loading body { overflow: hidden; }
+
+.preloader-inner { text-align: center; padding: 1.5rem; animation: preloader-in .6s var(--ease, ease) both; }
+@keyframes preloader-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.preloader-mark { width: 58px; height: 58px; margin: 0 auto .9rem; display: block; }
+.preloader-mark .bar { transform-origin: 50% 100%; animation: preloader-bar 1.15s var(--ease, ease) infinite alternate; }
+.preloader-mark .bar-2 { animation-delay: .14s; }
+.preloader-mark .bar-3 { animation-delay: .28s; }
+@keyframes preloader-bar { from { transform: scaleY(.72); opacity: .65; } to { transform: scaleY(1); opacity: 1; } }
+
+.preloader-name {
+  font-family: var(--font-display, "Sora", sans-serif);
+  font-size: clamp(1.45rem, 4vw, 1.9rem); font-weight: 600;
+  letter-spacing: -.02em; color: var(--ink, #20242c); margin: 0;
+}
+.preloader-tag {
+  margin: .35rem 0 1.6rem; font-size: .78rem; font-weight: 600;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--accent-ink, #46648e);
+}
+.preloader-track {
+  width: min(260px, 70vw); height: 3px; margin: 0 auto;
+  background: var(--line, #e5e8e6); border-radius: 999px; overflow: hidden;
+}
+.preloader-fill {
+  display: block; height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--accent-soft, #a8b9ce), var(--accent, #7895bc), var(--accent-ink, #46648e));
+  border-radius: inherit; transition: width .25s ease;
+}
+.preloader-pct { margin: .65rem 0 0; font-size: .82rem; color: var(--muted-strong, #59626f); font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-inner, .preloader-mark .bar { animation: none; }
+  html.js .preloader { transition: none; }
+}

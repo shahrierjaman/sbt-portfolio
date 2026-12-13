@@ -1,0 +1,81 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}Notes and resources | {{ profile.name }}{% endblock %}
+{% block description %}Notes, cheat sheets, papers and slides shared by {{ profile.name }}, free to read and download.{% endblock %}
+{% block og_title %}Notes and resources | {{ profile.name }}{% endblock %}
+{% block main %}
+    <section class="page-hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-atmosphere"></div>
+        <div class="hero-grid"></div>
+      </div>
+      <div class="container">
+        <p class="hero-label">Notes</p>
+        <h1 class="page-title">Notes and resources</h1>
+        <p class="page-lead">Study notes, cheat sheets, papers and slides that I am happy to share. Everything here is free to read and download.</p>
+      </div>
+    </section>
+
+    <section class="listing" data-listing aria-label="Notes and resources">
+      <div class="container">
+        {% if notes %}
+        <div class="listing-toolbar" data-toolbar>
+          <div class="chips" role="group" aria-label="Filter notes by topic">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">All <span class="n">{{ notes|length }}</span></button>
+            {% for slug, label, count in note_categories %}<button class="chip" type="button" data-filter="{{ slug }}" aria-pressed="false">{{ label }} <span class="n">{{ count }}</span></button>{% endfor %}
+          </div>
+          <div class="listing-tools">
+            <div class="search" role="search">
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+              <input class="search-input" type="search" placeholder="Search notes" aria-label="Search notes" data-search autocomplete="off" spellcheck="false">
+              <button class="search-clear" type="button" aria-label="Clear search" data-search-clear hidden><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+            </div>
+            <p class="result-count" data-result-count data-noun="notes" data-noun-one="note" role="status" aria-live="polite">{{ notes|length }} note{{ notes|length|pluralize }}</p>
+          </div>
+        </div>
+
+        <ol class="note-list">
+          {% for n in notes %}
+          <li class="note listing-item{% if n.is_sample %} is-sample{% endif %}" data-item data-category="{{ n.category_slug }}" data-search="{{ n.search_text }}">
+            <span class="note-type type-{{ n.type_group }}">{{ n.type_badge }}</span>
+            <div class="note-main">
+              <h2 class="note-title">{{ n.title }}{% if n.is_sample %} <span class="sample-badge">Sample</span>{% endif %}</h2>
+              {% if n.description %}<p class="note-desc">{{ n.description }}</p>{% endif %}
+              <ul class="note-meta">
+                <li>{{ n.category }}</li>
+                {% if n.date %}<li>{{ n.date|date:"j M Y" }}</li>{% endif %}
+                {% if n.file_size %}<li>{{ n.file_size }}</li>{% endif %}
+              </ul>
+              {% if n.tags %}<ul class="tags">{% for t in n.tags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+            <div class="note-actions">
+              {% if n.is_sample or not n.target_url %}
+              <span class="note-sample-action" title="Sample entry — upload a real file in the admin panel to enable downloads">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+                Sample only
+              </span>
+              <span class="note-sample-hint">No file yet</span>
+              {% elif n.file %}
+              <a class="btn btn-ink btn-sm" href="{{ n.file.url }}" target="_blank" rel="noopener">Open<span class="visually-hidden"> (opens in a new tab)</span></a>
+              <a class="btn btn-line btn-sm" href="{{ n.file.url }}" download>Download<span class="visually-hidden"> {{ n.title }}</span></a>
+              {% else %}
+              <a class="btn btn-ink btn-sm" href="{{ n.external_url }}" target="_blank" rel="noopener">Visit<span class="visually-hidden"> (opens in a new tab)</span></a>
+              {% endif %}
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+
+        <div class="listing-empty" data-empty hidden>
+          <p class="listing-empty-title">No notes match.</p>
+          <p>Try a different word, or <button class="link-button" type="button" data-reset>show everything</button>.</p>
+        </div>
+        {% else %}
+        <div class="listing-empty">
+          <p class="listing-empty-title">Nothing here yet.</p>
+          <p>Notes and files will appear here once they are added in the Django admin.</p>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+{% endblock %}
+{% block scripts %}{% if notes %}<script src="{% static 'js/listing.js' %}" defer></script>{% endif %}{% endblock %}

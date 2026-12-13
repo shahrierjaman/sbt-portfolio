@@ -1,0 +1,64 @@
+/* Small same-theme polish on top of the original design tokens.
+   Nothing here changes colours, fonts or layout structure. */
+
+/* Reading progress, in the site accent */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0;
+  background: linear-gradient(90deg, var(--accent-soft), var(--accent-ink));
+  z-index: 1500; pointer-events: none;
+}
+
+/* Gentle lift on cards (desktop pointers only) */
+@media (hover: hover) and (pointer: fine) {
+  .project-card { transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease); }
+  .project-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--line-strong); }
+  .note { transition: border-color .3s var(--ease), box-shadow .3s var(--ease); }
+  .note:hover { border-color: var(--line-strong); box-shadow: var(--shadow); }
+}
+
+/* Back to top */
+.back-to-top {
+  position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 1200;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--line-strong); background: var(--card); color: var(--accent-ink);
+  display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow);
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity .3s var(--ease), transform .3s var(--ease), visibility .3s;
+}
+.back-to-top svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.back-to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.back-to-top:hover { color: var(--ink); border-color: var(--accent); }
+
+/* Contact form states */
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-status.is-error { color: #b3261e; }
+.contact-form button[disabled] { opacity: .65; cursor: wait; }
+
+/* Thin, theme-coloured scrollbar */
+html { scrollbar-color: var(--accent-soft) var(--bg-alt); }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-alt); }
+::-webkit-scrollbar-thumb { background: var(--accent-soft); border-radius: 999px; border: 2px solid var(--bg-alt); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card, .note, .back-to-top { transition: none; }
+  .project-card:hover { transform: none; }
+}
+
+/* Notes page actions: real buttons look clickable; samples look
+   intentionally unavailable instead of broken/disabled. */
+.note-actions .btn { cursor: pointer; }
+.note-actions { align-items: center; }
+.note-sample-action {
+  display: inline-flex; align-items: center; gap: .45rem;
+  border: 1px dashed var(--accent); color: var(--accent-ink);
+  background: rgba(168,185,206,.14); border-radius: 999px;
+  padding: .42rem .95rem; font-size: .9rem; font-weight: 600;
+  cursor: not-allowed; user-select: none; white-space: nowrap;
+}
+.note-sample-action svg {
+  width: 14px; height: 14px; fill: none; stroke: currentColor;
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.note-sample-hint { color: var(--muted-strong); font-size: .85rem; white-space: nowrap; }

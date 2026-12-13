@@ -1,0 +1,59 @@
+{% extends 'panel/base.html' %}
+{% block title %}{{ config.title }}{% endblock %}
+{% block content %}
+<h1 class="panel-title">{{ config.title }}</h1>
+<p class="panel-sub">{{ page.paginator.count }} record{{ page.paginator.count|pluralize }} in this table.</p>
+
+<div class="panel-toolbar">
+  <a class="btn-panel primary" href="{% url 'panel_create' table %}">+ Add new</a>
+  <form method="get" class="search-box" role="search">
+    <input class="form-control" type="search" name="q" value="{{ query }}" placeholder="Search {{ config.title|lower }}…" aria-label="Search">
+    <button class="btn-panel" type="submit">Search</button>
+    {% if query %}<a class="btn-panel" href="{% url 'panel_list' table %}">Clear</a>{% endif %}
+  </form>
+</div>
+
+<div class="panel-box">
+  <div class="panel-table-wrap">
+    <table class="panel-table">
+      <thead>
+        <tr>
+          {% for label, attr in config.columns %}<th>{{ label }}</th>{% endfor %}
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          {% for cell in row.cells %}
+          <td>
+            {% if cell is True %}<span class="pill pill-on">Yes</span>
+            {% elif cell is False %}<span class="pill pill-off">No</span>
+            {% elif cell is None %}—
+            {% else %}{{ cell }}{% endif %}
+          </td>
+          {% endfor %}
+          <td>
+            <div class="panel-actions">
+              <a class="btn-panel" href="{% url 'panel_detail' table row.obj.pk %}">View</a>
+              <a class="btn-panel" href="{% url 'panel_edit' table row.obj.pk %}">Edit</a>
+              <a class="btn-panel danger" href="{% url 'panel_delete' table row.obj.pk %}">Delete</a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="{{ config.columns|length|add:1 }}">Nothing found.{% if query %} Try a different search.{% endif %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if page.paginator.num_pages > 1 %}
+  <nav class="mt-3" aria-label="Pages">
+    {% if page.has_previous %}<a class="btn-panel" href="?page={{ page.previous_page_number }}{% if query %}&q={{ query }}{% endif %}">← Previous</a>{% endif %}
+    <span class="mx-2">Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a class="btn-panel" href="?page={{ page.next_page_number }}{% if query %}&q={{ query }}{% endif %}">Next →</a>{% endif %}
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}

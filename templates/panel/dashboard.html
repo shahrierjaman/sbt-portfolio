@@ -1,0 +1,39 @@
+{% extends 'panel/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1 class="panel-title">Dashboard</h1>
+<p class="panel-sub">Manage every table of your portfolio website from here. Changes appear on the website immediately.</p>
+
+<div class="panel-cards">
+  <a class="panel-card" href="{% url 'panel_list' 'projects' %}"><div class="n">{{ counts.projects }}</div><div class="label">Projects</div></a>
+  <a class="panel-card" href="{% url 'panel_list' 'categories' %}"><div class="n">{{ counts.categories }}</div><div class="label">Categories</div></a>
+  <a class="panel-card" href="{% url 'panel_list' 'notes' %}"><div class="n">{{ counts.notes }}</div><div class="label">Notes</div></a>
+  <a class="panel-card" href="{% url 'panel_list' 'messages' %}"><div class="n">{{ counts.messages }}{% if counts.unread %} <span class="badge-unread">{{ counts.unread }} unread</span>{% endif %}</div><div class="label">Contact messages</div></a>
+  <a class="panel-card" href="{% url 'panel_profile' %}"><div class="n">✎</div><div class="label">Site profile — {{ profile.name }}</div></a>
+  <a class="panel-card" href="{% url 'panel_list' 'users' %}"><div class="n">{{ counts.users }}</div><div class="label">Users</div></a>
+</div>
+
+<div class="panel-box">
+  <h2 class="h5 mb-3">Latest contact messages</h2>
+  {% if recent_messages %}
+  <div class="panel-table-wrap">
+    <table class="panel-table">
+      <thead><tr><th>Name</th><th>Email</th><th>Message</th><th>Received</th><th></th></tr></thead>
+      <tbody>
+        {% for m in recent_messages %}
+        <tr>
+          <td>{{ m.name }}{% if not m.is_read %} <span class="pill pill-on">new</span>{% endif %}</td>
+          <td>{{ m.email }}</td>
+          <td>{{ m.message|truncatechars:70 }}</td>
+          <td>{{ m.created_at|date:"d M Y, H:i" }}</td>
+          <td><a class="btn-panel" href="{% url 'panel_detail' 'messages' m.pk %}">Open</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="mb-0" style="color:var(--muted-strong)">No messages yet. Messages from the website contact form will appear here.</p>
+  {% endif %}
+</div>
+{% endblock %}

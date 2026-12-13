@@ -1,0 +1,515 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}{{ profile.name }} | {{ profile.headline }}{% endblock %}
+{% block description %}Portfolio of {{ profile.name }}, {{ profile.headline|lower }} in {{ profile.location }}.{% endblock %}
+{% block main %}
+
+    <!-- =================================================================
+         Hero
+         ================================================================= -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-atmosphere"></div>
+        <div class="hero-grid" data-parallax="6"></div>
+        <img class="hero-landscape" src="{% static 'img/loss-landscape.svg' %}" alt="" width="1600" height="900" data-parallax="14">
+      </div>
+
+      <div class="container">
+        <div class="row align-items-center gy-4 gy-md-5">
+          <div class="col-lg-6 col-xl-5">
+            <p class="hero-label hero-enter" style="--delay:.05s">Data Science <span>/</span> Machine Learning <span>/</span> NLP</p>
+
+            <h1 class="hero-title" id="hero-title">
+              <span class="w" style="--i:0">Turning</span>
+              <span class="w" style="--i:1">Data</span>
+              <span class="w" style="--i:2">Into</span>
+              <span class="w" style="--i:3">Intelligent</span>
+              <span class="w" style="--i:4">Solutions.</span>
+            </h1>
+
+            <p class="hero-lead hero-enter" style="--delay:.5s">
+              I'm {{ profile.name }}, a Data Scientist and Machine Learning practitioner passionate about building
+              practical AI applications, exploring intelligent systems, and transforming complex data into
+              meaningful insights.
+            </p>
+
+            <div class="hero-actions hero-enter tw-flex tw-flex-wrap tw-items-center tw-gap-3" style="--delay:.62s">
+              <a class="btn btn-ink" href="#work">Explore My Work</a>
+              <a class="btn btn-line" href="#contact">Get In Touch</a>
+              {% if profile.cv %}<a class="link-download sm:tw-ml-2" href="{{ profile.cv.url }}" download>{% else %}<a class="link-download sm:tw-ml-2" href="#contact" data-cv-missing>{% endif %}
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.5M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg>
+                Download CV
+              </a>
+            </div>
+
+            <ul class="hero-meta hero-enter" style="--delay:.74s">
+              <li>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s4.5-4.2 4.5-8A4.5 4.5 0 0 0 3.5 6c0 3.8 4.5 8 4.5 8z"/><circle cx="8" cy="6" r="1.6"/></svg>
+                {{ profile.location }}
+              </li>
+              <li><span class="status-dot" aria-hidden="true"></span>{{ profile.availability }}</li>
+            </ul>
+          </div>
+
+          <div class="col-lg-6 col-xl-7">
+            <!-- The data-*-src paths are read by hero.js -->
+            <figure class="latent hero-enter" style="--delay:.3s" data-latent
+                    data-three-src="{% static 'vendor/three/three.custom.min.js' %}"
+                    data-data-src="{% static 'js/latent-data.js' %}"
+                    data-scene-src="{% static 'js/latent-scene.js' %}"
+                    data-static-src="{% static 'img/latent-space-static.webp' %}">
+              <div class="latent-stage" data-latent-stage role="img"
+                   aria-label="Three-dimensional figure. Four translucent panes show how a small neural network turns three tangled spirals of points into three separate clusters."></div>
+
+              <figcaption class="latent-caption">
+                <div class="latent-text">
+                  <p class="latent-title">Latent Space — A Visual Representation of Intelligence</p>
+                  <p class="latent-note">A small network learning to tell three spirals apart. Each pane is one layer's real activations.</p>
+                </div>
+
+                <div class="latent-controls is-pending" data-latent-controls>
+                  <button type="button" class="latent-play" data-latent-play aria-label="Pause animation" aria-pressed="false">
+                    <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg>
+                    <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z"/></svg>
+                  </button>
+                  <span class="latent-end" aria-hidden="true">Raw input</span>
+                  <input type="range" min="0" max="1000" value="0" step="1" data-latent-range
+                         aria-label="Follow the data from raw input to learned representation">
+                  <span class="latent-end" aria-hidden="true">Representation</span>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         About
+         ================================================================= -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-4">
+            <h2 class="section-title" id="about-title" data-reveal>About</h2>
+            <!-- k-d tree partition of the same points the hero network learns from -->
+            <img class="about-pattern tw-hidden lg:tw-block" src="{% static 'img/kd-tree.svg' %}" alt="" width="720" height="890" loading="lazy" aria-hidden="true">
+          </div>
+          <div class="col-lg-8 col-xl-7">
+            <p class="about-lead" data-reveal>
+              I'm a final-year Computer Science and Engineering student at Independent University, Bangladesh,
+              working where data science, machine learning and language meet.
+            </p>
+            <p class="about-body" data-reveal>
+              My projects show the range: spotting fake news and explaining each call, reading patterns out of
+              chat histories, matching résumés to roles, recommending films and comparing models side by side.
+            </p>
+            <p class="about-body" data-reveal>
+              I have also worked as a Research Assistant and as a Student on Duty, and I take on research and
+              web application projects. I'm now looking for an internship or entry-level role in data science
+              or machine learning.
+            </p>
+
+            <dl class="facts" data-reveal>
+              <div><dt>Studying</dt><dd>BSc in Computer Science and Engineering</dd></div>
+              <div><dt>Based in</dt><dd>Dhaka, Bangladesh</dd></div>
+              <div><dt>Focus</dt><dd>Data science, machine learning, NLP</dd></div>
+              <div><dt>Looking for</dt><dd>Internships and entry-level roles</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         Projects
+         To use a real screenshot, put an <img> inside a project's <figure>;
+         the illustration for that figure is then skipped automatically.
+         ================================================================= -->
+    <section class="section section-alt work" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section-head row align-items-end gy-3" data-reveal>
+          <div class="col-lg-6">
+            <h2 class="section-title" id="work-title">Selected work</h2>
+          </div>
+          <div class="col-lg-6 col-xl-5 offset-xl-1">
+            <p class="section-intro">Six projects across language, recommendation and model evaluation. The artwork illustrates how each one works; it is not a screenshot. Real screenshots, where I have them, are on each project's page.</p>
+          </div>
+        </header>
+
+        <!-- Featured projects come from the database (edit them in /panel/) -->
+        {% for p in featured %}
+          {% if forloop.counter == 1 %}
+          <article class="project project-flagship" aria-labelledby="p-{{ p.slug }}" data-reveal>
+            <div class="row align-items-center gy-4 gx-lg-5">
+              <div class="col-lg-7">
+                <figure class="project-art art-flagship" data-art="{{ p.art }}">
+                  <noscript><img src="{{ p.cover_url }}" alt="Illustration for {{ p.title }}" width="480" height="300"></noscript>
+                </figure>
+              </div>
+              <div class="col-lg-5">
+                <p class="project-flag">Flagship project</p>
+                <h3 class="project-title project-title-lg" id="p-{{ p.slug }}">{{ p.title }}</h3>
+                <p class="project-desc">{{ p.summary }}</p>
+                {% if p.highlights %}
+                <dl class="project-points">
+                  {% for h in p.highlights|slice:":3" %}<div><dt>{{ h.label }}</dt><dd>{{ h.value }}</dd></div>{% endfor %}
+                </dl>
+                {% endif %}
+                <ul class="tags">{% for tag in p.tags|slice:":3" %}<li>{{ tag }}</li>{% endfor %}</ul>
+                <p class="project-links">
+                  <a href="{% url 'project_detail' p.slug %}" aria-label="Case study: {{ p.title }}">Case study</a>
+                  {% if p.repo_url %}<a href="{{ p.repo_url }}" target="_blank" rel="noopener" aria-label="View code for {{ p.title }} on GitHub">View code</a>{% endif %}
+                  {% if p.demo_url %}<a href="{{ p.demo_url }}" target="_blank" rel="noopener" aria-label="Live demo of {{ p.title }}">Live demo</a>{% endif %}
+                </p>
+              </div>
+            </div>
+          </article>
+          {% elif forloop.counter == 6 %}
+          <article class="project project-strip" aria-labelledby="p-{{ p.slug }}" data-reveal>
+            <div class="row align-items-center gy-4 gx-lg-5">
+              <div class="col-lg-5 order-lg-1 order-2">
+                <h3 class="project-title" id="p-{{ p.slug }}">{{ p.title }}</h3>
+                <p class="project-desc">{{ p.summary }}</p>
+                <ul class="tags">{% for tag in p.tags|slice:":3" %}<li>{{ tag }}</li>{% endfor %}</ul>
+                <p class="project-links">
+                  <a href="{% url 'project_detail' p.slug %}" aria-label="Case study: {{ p.title }}">Case study</a>
+                  {% if p.repo_url %}<a href="{{ p.repo_url }}" target="_blank" rel="noopener" aria-label="View code for {{ p.title }} on GitHub">View code</a>{% endif %}
+                  {% if p.demo_url %}<a href="{{ p.demo_url }}" target="_blank" rel="noopener" aria-label="Live demo of {{ p.title }}">Live demo</a>{% endif %}
+                </p>
+              </div>
+              <div class="col-lg-7 order-lg-2 order-1">
+                <figure class="project-art art-strip" data-art="{{ p.art }}">
+                  <noscript><img src="{{ p.cover_url }}" alt="Illustration for {{ p.title }}" width="480" height="300"></noscript>
+                </figure>
+              </div>
+            </div>
+          </article>
+          {% else %}
+            {% if forloop.counter == 2 or forloop.counter == 4 %}<div class="row gy-5 gx-lg-5 project-row">{% endif %}
+            <article class="{% if forloop.counter == 2 or forloop.counter == 5 %}col-lg-7{% else %}col-lg-5{% endif %} project" aria-labelledby="p-{{ p.slug }}" data-reveal{% if forloop.counter == 3 or forloop.counter == 5 %} style="--delay:.08s"{% endif %}>
+              <figure class="project-art {% if forloop.counter == 2 or forloop.counter == 5 %}art-wide{% else %}art-narrow{% endif %}" data-art="{{ p.art }}">
+                <noscript><img src="{{ p.cover_url }}" alt="Illustration for {{ p.title }}" width="480" height="300"></noscript>
+              </figure>
+              <h3 class="project-title" id="p-{{ p.slug }}">{{ p.title }}</h3>
+              <p class="project-desc">{{ p.summary }}</p>
+              <ul class="tags">{% for tag in p.tags|slice:":3" %}<li>{{ tag }}</li>{% endfor %}</ul>
+              <p class="project-links">
+                <a href="{% url 'project_detail' p.slug %}" aria-label="Case study: {{ p.title }}">Case study</a>
+                {% if p.repo_url %}<a href="{{ p.repo_url }}" target="_blank" rel="noopener" aria-label="View code for {{ p.title }} on GitHub">View code</a>{% endif %}
+                {% if p.demo_url %}<a href="{{ p.demo_url }}" target="_blank" rel="noopener" aria-label="Live demo of {{ p.title }}">Live demo</a>{% endif %}
+              </p>
+            </article>
+            {% if forloop.counter == 3 or forloop.counter == 5 or forloop.last %}</div>{% endif %}
+          {% endif %}
+        {% endfor %}
+
+        <!-- Project count comes from the database -->
+        <div class="work-more" data-reveal>
+          <p class="work-more-text">These six are the ones I would show first. The rest, from Django apps to small desktop tools, are on the projects page, each with its own case study.</p>
+          <a class="btn btn-ink" href="{% url 'project_list' %}">
+            View all projects <span class="btn-count">{{ project_count }}</span>
+            <svg class="btn-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         Technical expertise
+         ================================================================= -->
+    <section class="section expertise" id="expertise" aria-labelledby="expertise-title">
+      <div class="container">
+        <header class="section-head row align-items-end gy-3" data-reveal>
+          <div class="col-lg-6">
+            <h2 class="section-title" id="expertise-title">Technical expertise</h2>
+          </div>
+          <div class="col-lg-6 col-xl-5 offset-xl-1">
+            <p class="section-intro">The methods and tools I work with, and where they show up in the projects above.</p>
+          </div>
+        </header>
+
+        <div class="row gy-5 gx-lg-5">
+          <div class="col-sm-6 col-lg-3" data-reveal>
+            <div class="skill-group">
+              <svg class="skill-icon" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M7 12 20 7M7 12l13 8M7 28l13-8M7 28l13 5M7 12l13 21M7 28 20 7M20 7l13 13M20 20h13M20 33l13-13"/>
+                <circle cx="7" cy="12" r="2.6"/><circle cx="7" cy="28" r="2.6"/><circle cx="20" cy="7" r="2.6"/><circle cx="20" cy="20" r="2.6"/><circle cx="20" cy="33" r="2.6"/><circle cx="33" cy="20" r="2.6"/>
+              </svg>
+              <h3>Machine learning</h3>
+              <ul>
+                <li>scikit-learn</li>
+                <li>Classification</li>
+                <li>Recommendation systems</li>
+                <li>Model evaluation</li>
+                <li>Fine-tuning transformers</li>
+                <li>Explainability: SHAP, Integrated Gradients</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3" data-reveal style="--delay:.06s">
+            <div class="skill-group">
+              <svg class="skill-icon" viewBox="0 0 40 40" aria-hidden="true">
+                <rect x="4" y="7" width="13" height="7" rx="2"/><rect x="21" y="7" width="15" height="7" rx="2"/>
+                <rect x="4" y="17" width="20" height="7" rx="2"/><rect x="28" y="17" width="8" height="7" rx="2"/>
+                <rect x="4" y="27" width="9" height="7" rx="2"/><rect x="17" y="27" width="19" height="7" rx="2"/>
+              </svg>
+              <h3>Language and text</h3>
+              <ul>
+                <li>Natural language processing</li>
+                <li>Text classification</li>
+                <li>Sentiment analysis</li>
+                <li>Sentence Transformers</li>
+                <li>Semantic matching</li>
+                <li>TF-IDF and cosine similarity</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3" data-reveal style="--delay:.12s">
+            <div class="skill-group">
+              <svg class="skill-icon" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M5 4v31h31M8 29 33 9"/>
+                <circle cx="12" cy="28" r="1.8"/><circle cx="16" cy="21" r="1.8"/><circle cx="21" cy="23" r="1.8"/><circle cx="23" cy="14" r="1.8"/><circle cx="29" cy="17" r="1.8"/><circle cx="31" cy="8" r="1.8"/>
+              </svg>
+              <h3>Data analysis</h3>
+              <ul>
+                <li>Python</li>
+                <li>pandas</li>
+                <li>NumPy</li>
+                <li>Data cleaning</li>
+                <li>Exploratory analysis</li>
+                <li>Data visualization</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3" data-reveal style="--delay:.18s">
+            <div class="skill-group">
+              <svg class="skill-icon" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M20 5 36 13 20 21 4 13z"/><path d="m4 20 16 8 16-8"/><path d="m4 27 16 8 16-8"/>
+              </svg>
+              <h3>Building applications</h3>
+              <ul>
+                <li>Streamlit</li>
+                <li>Django</li>
+                <li>HTML, CSS and JavaScript</li>
+                <li>Bootstrap</li>
+                <li>Tailwind CSS</li>
+                <li>Git and GitHub</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Method × project matrix -->
+        <div class="matrix-block" data-reveal>
+          <h3 class="matrix-title">Where each method shows up</h3>
+          <table class="matrix">
+            <caption class="visually-hidden">Methods used by each featured project</caption>
+            <thead>
+              <tr>
+                <th scope="col">Method</th>
+                <th scope="col">{{ featured.0.title }}</th>
+                <th scope="col">{{ featured.1.title }}</th>
+                <th scope="col">{{ featured.2.title }}</th>
+                <th scope="col">{{ featured.3.title }}</th>
+                <th scope="col">{{ featured.4.title }}</th>
+                <th scope="col">{{ featured.5.title }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Natural language processing</th>
+                <td class="on" data-label="{{ featured.0.title }}"><span class="visually-hidden">Yes</span></td>
+                <td class="on" data-label="{{ featured.1.title }}"><span class="visually-hidden">Yes</span></td>
+                <td data-label="{{ featured.2.title }}"><span class="visually-hidden">No</span></td>
+                <td class="on" data-label="{{ featured.3.title }}"><span class="visually-hidden">Yes</span></td>
+                <td class="on" data-label="{{ featured.4.title }}"><span class="visually-hidden">Yes</span></td>
+                <td class="on" data-label="{{ featured.5.title }}"><span class="visually-hidden">Yes</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Text classification</th>
+                <td class="on" data-label="{{ featured.0.title }}"><span class="visually-hidden">Yes</span></td>
+                <td data-label="{{ featured.1.title }}"><span class="visually-hidden">No</span></td>
+                <td data-label="{{ featured.2.title }}"><span class="visually-hidden">No</span></td>
+                <td data-label="{{ featured.3.title }}"><span class="visually-hidden">No</span></td>
+                <td data-label="{{ featured.4.title }}"><span class="visually-hidden">No</span></td>
+                <td class="on" data-label="{{ featured.5.title }}"><span class="visually-hidden">Yes</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Sentiment analysis</th>
+                <td data-label="{{ featured.0.title }}"><span class="visually-hidden">No</span></td>
+                <td class="on" data-label="{{ featured.1.title }}"><span class="visually-hidden">Yes</span></td>
+                <td data-label="{{ featured.2.title }}"><span class="visually-hidden">No</span></td>
+                <td data-label="{{ featured.3.title }}"><span class="visually-hidden">No</span></td>
+                <td data-label="{{ featured.4.title }}"><span class="visually-hidden">No</span></td>
+                <td class="on" data-label="{{ featured.5.title }}"><span class="visually-hidden">Yes</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Explainability</th>
+                <td class="on" data-label="{{ featured.0.title }}"><span class="visually-hidden">Yes</span></td>
+                <td data-label="{{ featured.1.title }}"><span class="visually-hidden">No</span></td>
+                <td data-label="{{ featured.2.title }}"><span class="visually-hidden">No</span></td>
+                <td class="on" data-label="{{ featured.3.title }}"><span class="visually-hidden">Yes</span></td>
+                <td data-label="{{ featured.4.title }}"><span class="visually-hidden">No</span></td>
+                <td class="on" data-label="{{ featured.5.title }}"><span class="visually-hidden">Yes</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Matching and recommendation</th>
+                <td data-label="{{ featured.0.title }}"><span class="visually-hidden">No</span></td>
+                <td data-label="{{ featured.1.title }}"><span class="visually-hidden">No</span></td>
+                <td class="on" data-label="{{ featured.2.title }}"><span class="visually-hidden">Yes</span></td>
+                <td data-label="{{ featured.3.title }}"><span class="visually-hidden">No</span></td>
+                <td class="on" data-label="{{ featured.4.title }}"><span class="visually-hidden">Yes</span></td>
+                <td data-label="{{ featured.5.title }}"><span class="visually-hidden">No</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Model comparison</th>
+                <td data-label="{{ featured.0.title }}"><span class="visually-hidden">No</span></td>
+                <td data-label="{{ featured.1.title }}"><span class="visually-hidden">No</span></td>
+                <td data-label="{{ featured.2.title }}"><span class="visually-hidden">No</span></td>
+                <td class="on" data-label="{{ featured.3.title }}"><span class="visually-hidden">Yes</span></td>
+                <td data-label="{{ featured.4.title }}"><span class="visually-hidden">No</span></td>
+                <td data-label="{{ featured.5.title }}"><span class="visually-hidden">No</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Data visualization</th>
+                <td data-label="{{ featured.0.title }}"><span class="visually-hidden">No</span></td>
+                <td class="on" data-label="{{ featured.1.title }}"><span class="visually-hidden">Yes</span></td>
+                <td class="on" data-label="{{ featured.2.title }}"><span class="visually-hidden">Yes</span></td>
+                <td class="on" data-label="{{ featured.3.title }}"><span class="visually-hidden">Yes</span></td>
+                <td data-label="{{ featured.4.title }}"><span class="visually-hidden">No</span></td>
+                <td class="on" data-label="{{ featured.5.title }}"><span class="visually-hidden">Yes</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         Experience (real details from CV)
+         ================================================================= -->
+    <section class="section section-alt experience" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-4">
+            <h2 class="section-title" id="experience-title" data-reveal>Experience</h2>
+          </div>
+          <div class="col-lg-8">
+            <ol class="timeline">
+              <li class="timeline-item" data-reveal>
+                <p class="timeline-when">Jan 2024 – Aug 2024</p>
+                <div>
+                  <h3>Student on Duty — Data Structures</h3>
+                  <p class="timeline-org">Independent University, Bangladesh</p>
+                  <p>Mentored 20+ students per semester in data structures, problem-solving and algorithmic thinking; led weekly lab sessions and supported grading and course administration over two semesters.</p>
+                </div>
+              </li>
+              <li class="timeline-item" data-reveal>
+                <p class="timeline-when">Jan 2023 – Dec 2023</p>
+                <div>
+                  <h3>Undergraduate Research Assistant</h3>
+                  <p class="timeline-org">Independent University, Bangladesh — AI &amp; ML Research Lab</p>
+                  <p>Cleaned and prepared datasets for faculty-led machine learning research, built reusable preprocessing pipelines, and implemented and evaluated baseline ML models across three semesters.</p>
+                </div>
+              </li>
+              <li class="timeline-item" data-reveal>
+                <p class="timeline-when">Training</p>
+                <div>
+                  <h3>Data Science &amp; Machine Learning</h3>
+                  <p class="timeline-org">Data Solution-360 Institute</p>
+                  <p>End-to-end training in data wrangling, exploratory data analysis, supervised and unsupervised learning, and model evaluation with Python and scikit-learn on real-world datasets.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         Education
+         ================================================================= -->
+    <section class="section education" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-4">
+            <h2 class="section-title" id="education-title" data-reveal>Education</h2>
+          </div>
+          <div class="col-lg-8" data-reveal>
+            <h3 class="degree-title">BSc in Computer Science and Engineering</h3>
+            <p class="degree-school">Independent University, Bangladesh</p>
+            <dl class="degree-meta">
+              <div><dt>Specialisation</dt><dd>Data Science &amp; AI</dd></div>
+              <div><dt>Stage</dt><dd>Final year · CGPA 3.10/4.00</dd></div>
+              <div><dt>Graduation</dt><dd>Expected May 2026</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         Contact
+         ================================================================= -->
+    <section class="section section-alt contact" id="contact" aria-labelledby="contact-title">
+      <img class="contact-flow" src="{% static 'img/contact-flow.svg' %}" alt="" width="1440" height="240" loading="lazy" aria-hidden="true">
+      <div class="container">
+        <div class="row gy-5 gx-lg-5">
+          <div class="col-lg-6" data-reveal>
+            <h2 class="contact-title" id="contact-title">Get in touch</h2>
+            <p class="section-intro">I'm open to internships and entry-level roles in data science and machine learning. If you have one in mind, or a project to talk through, send me a message.</p>
+
+            <div class="contact-email">
+              {% if profile.email %}
+              <a class="email-link" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+              <button type="button" class="btn btn-line btn-sm" data-copy-email="{{ profile.email }}">Copy address</button>
+              {% else %}
+              <span class="todo">Add your email in the Django admin (Site profile)</span>
+              {% endif %}
+            </div>
+
+            <ul class="social" data-social-list>
+              {% if profile.github_url %}<li><a href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub</a></li>{% endif %}
+              {% if profile.linkedin_url %}<li><a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></li>{% endif %}
+            </ul>
+          </div>
+
+          <div class="col-lg-6" data-reveal style="--delay:.08s">
+            <form class="contact-form" method="post" action="{% url 'contact' %}#contact" data-contact-form novalidate>
+              {% csrf_token %}
+              <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label class="form-label" for="cf-name">Name</label>
+                  <input class="form-control" id="cf-name" name="name" value="{{ form_data.name|default:'' }}" type="text" autocomplete="name" required>
+                  <div class="invalid-feedback">Enter your name.</div>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="cf-email">Email</label>
+                  <input class="form-control" id="cf-email" name="email" value="{{ form_data.email|default:'' }}" type="email" autocomplete="email" required>
+                  <div class="invalid-feedback">Enter an email address like name@company.com.</div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="cf-message">Message</label>
+                  <textarea class="form-control" id="cf-message" name="message" rows="5" required>{{ form_data.message|default:'' }}</textarea>
+                  <div class="invalid-feedback">Write a short message.</div>
+                </div>
+                <div class="col-12 tw-flex tw-flex-wrap tw-items-center tw-gap-3">
+                  <button type="submit" class="btn btn-ink" data-submit-btn>Send message</button>
+                  <p class="form-status tw-m-0" data-form-status role="status">{% if contact_sent %}Message sent. Thank you — I will reply soon.{% endif %}</p>
+                  {% if contact_errors %}<p class="form-status is-error tw-m-0" role="alert">{{ contact_errors }}</p>{% endif %}
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/project-art.js' %}" defer></script>
+<script src="{% static 'js/contact-form.js' %}" defer></script>
+<script src="{% static 'js/hero.js' %}" defer></script>{% endblock %}

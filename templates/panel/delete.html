@@ -1,0 +1,16 @@
+{% extends 'panel/base.html' %}
+{% block title %}Delete — {{ config.title }}{% endblock %}
+{% block content %}
+<h1 class="panel-title">Delete this record?</h1>
+<p class="panel-sub">This cannot be undone.</p>
+
+<div class="panel-box" style="max-width:560px">
+  <p>You are about to delete from <strong>{{ config.title }}</strong>:</p>
+  <p class="fs-5"><strong>{{ obj }}</strong></p>
+  <form method="post" class="d-flex gap-2 flex-wrap mt-4">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, delete it</button>
+    <a class="btn-panel" href="{% url 'panel_list' table %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

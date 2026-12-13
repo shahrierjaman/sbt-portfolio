@@ -1,0 +1,127 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ profile.name }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}Portfolio of {{ profile.name }}.{% endblock %}">
+  <meta name="theme-color" content="#F7F8F6">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% block og_title %}{{ profile.name }} | The Geometry of Intelligence{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Data science, machine learning and NLP projects by {{ profile.name }}.{% endblock %}">
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+
+  <!-- Preloader + reveal must never trap the page if a script fails -->
+  <script>
+    (function (root) {
+      root.classList.replace("no-js", "js");
+      root.classList.add("is-loading");
+      window.setTimeout(function () {
+        root.classList.remove("is-loading");
+        if (!window.__siteReady) root.classList.replace("js", "no-js");
+      }, 4000);
+    })(document.documentElement);
+  </script>
+  <noscript><style>.preloader{display:none!important}</style></noscript>
+
+  <!-- Order matters: Bootstrap, then our styles, then Tailwind utilities last -->
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
+  <link rel="stylesheet" href="{% static 'css/sections.css' %}">
+  <link rel="stylesheet" href="{% static 'css/pages.css' %}">
+  <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+  <link rel="stylesheet" href="{% static 'css/preloader.css' %}">
+  <link rel="stylesheet" href="{% static 'css/polish.css' %}">
+</head>
+
+<body id="top">
+  <!-- Professional preloader: same palette, logo bars and type as the site.
+       Shown before the page opens; fades out when loading finishes. -->
+  <div class="preloader" data-preloader role="status" aria-label="Loading">
+    <div class="preloader-inner">
+      <svg class="preloader-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path class="bar bar-1" d="M3 10l7-3.5v16L3 26z" fill="#A8B9CE"/>
+        <path class="bar bar-2" d="M12.5 8l7-3.5v19L12.5 27z" fill="#7895BC"/>
+        <path class="bar bar-3" d="M22 6l7-3.5v22L22 28z" fill="#4A6891"/>
+      </svg>
+      <p class="preloader-name">{{ profile.name }}</p>
+      <p class="preloader-tag">The Geometry of Intelligence</p>
+      <div class="preloader-track" aria-hidden="true"><span class="preloader-fill" data-preloader-fill></span></div>
+      <p class="preloader-pct" aria-hidden="true"><span data-preloader-pct>0</span>%</p>
+    </div>
+  </div>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <nav class="navbar navbar-expand-lg tw-py-0" aria-label="Primary">
+      <div class="container">
+        <a class="brand" href="{% url 'home' %}">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M3 10l7-3.5v16L3 26z" fill="#A8B9CE"/>
+            <path d="M12.5 8l7-3.5v19L12.5 27z" fill="#7895BC"/>
+            <path d="M22 6l7-3.5v22L22 28z" fill="#4A6891"/>
+          </svg>
+          <span>{{ profile.name }}</span>
+        </a>
+
+        <button class="menu-toggle tw-ml-auto lg:tw-hidden" type="button"
+                data-bs-toggle="offcanvas" data-bs-target="#siteMenu"
+                aria-controls="siteMenu" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="siteMenu" aria-labelledby="siteMenuTitle">
+          <div class="offcanvas-header">
+            <p class="offcanvas-title tw-m-0 tw-font-display" id="siteMenuTitle">Menu</p>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
+          </div>
+          <div class="offcanvas-body">
+            <ul class="navbar-nav lg:tw-ml-auto" data-nav>
+              <li class="nav-item"><a class="nav-link" href="{% url 'home' %}#about">About</a></li>
+              <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'project_list' or request.resolver_match.url_name == 'project_detail' %} is-active{% endif %}"{% if request.resolver_match.url_name == 'project_list' %} aria-current="page"{% endif %} href="{% url 'project_list' %}" data-spy="#work">Projects</a></li>
+              <li class="nav-item"><a class="nav-link" href="{% url 'home' %}#expertise">Expertise</a></li>
+              <li class="nav-item"><a class="nav-link" href="{% url 'home' %}#experience">Experience</a></li>
+              <li class="nav-item"><a class="nav-link" href="{% url 'home' %}#education">Education</a></li>
+              <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'note_list' %} is-active{% endif %}"{% if request.resolver_match.url_name == 'note_list' %} aria-current="page"{% endif %} href="{% url 'note_list' %}">Notes</a></li>
+              <li class="nav-item"><a class="nav-link" href="{% url 'home' %}#contact">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+{% block main %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container tw-flex tw-flex-wrap tw-items-center tw-justify-between tw-gap-3">
+      <p class="tw-m-0">© <span data-year>{% now "Y" %}</span> {{ profile.name }}. {{ profile.location }}.</p>
+      <ul class="social social-footer tw-m-0" data-social-list>
+        <li><a href="{% url 'project_list' %}">Projects</a></li>
+        <li><a href="{% url 'note_list' %}">Notes</a></li>
+        {% if profile.github_url %}<li><a href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub</a></li>{% endif %}
+        {% if profile.linkedin_url %}<li><a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></li>{% endif %}
+        <li><a href="{% url 'panel_dashboard' %}">Admin</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" data-back-to-top aria-label="Back to top">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 6.5 8 2.5l4 4"/></svg>
+  </button>
+  <div class="site-toast" data-toast role="status" aria-live="polite"></div>
+
+  <script src="{% static 'js/preloader.js' %}"></script>
+  <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}" defer></script>
+  <script src="{% static 'js/main.js' %}" defer></script>
+  <script src="{% static 'js/polish.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,270 @@
+/* ==========================================================================
+   components.css: header, menu, buttons, links, tags, forms, toast, footer
+   ========================================================================== */
+
+/* ---------- Header ---------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1030;
+  border-bottom: 1px solid transparent;
+  transition: background-color .35s var(--ease), border-color .35s var(--ease);
+}
+.site-header.is-scrolled {
+  background: rgba(247, 248, 246, .9);
+  border-bottom-color: var(--line);
+}
+@supports (backdrop-filter: blur(8px)) {
+  /* The blur sits on a pseudo-element so it does not trap the offcanvas menu */
+  .site-header.is-scrolled { background: transparent; }
+  .site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(247, 248, 246, .82);
+    backdrop-filter: saturate(1.2) blur(12px);
+    opacity: 0;
+    transition: opacity .35s var(--ease);
+  }
+  .site-header.is-scrolled::before { opacity: 1; }
+}
+
+.site-header .navbar { min-height: var(--header-h); }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand:hover { color: var(--ink); }
+.brand-mark { width: 26px; height: 26px; flex: none; }
+.brand-mark path { transition: transform .45s var(--ease); }
+.brand:hover .brand-mark path:nth-child(1) { transform: translate(1.5px, -1px); }
+.brand:hover .brand-mark path:nth-child(3) { transform: translate(-1.5px, 1px); }
+
+.site-header .nav-link {
+  position: relative;
+  font-size: .925rem;
+  color: var(--muted-strong);
+  padding: .5rem 0;
+  transition: color .25s var(--ease);
+}
+.site-header .nav-link:hover,
+.site-header .nav-link.is-active { color: var(--ink); }
+
+@media (min-width: 992px) {
+  .site-header .navbar-nav { position: relative; gap: 2rem; flex-direction: row; }
+  .nav-indicator {
+    position: absolute;
+    left: 0;
+    bottom: .2rem;
+    height: 1px;
+    width: 0;
+    background: var(--ink);
+    opacity: 0;
+    transition: transform .5s var(--ease), width .5s var(--ease), opacity .3s;
+  }
+  .site-header .offcanvas-body { justify-content: flex-end; }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .site-header .navbar-nav { gap: 1.3rem; }
+  .site-header .nav-link { font-size: .9rem; }
+}
+
+.menu-toggle {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+}
+.menu-toggle span { display: block; width: 18px; height: 1.5px; background: var(--ink); }
+@media (min-width: 992px) { .menu-toggle { display: none; } }
+
+@media (max-width: 991.98px) {
+  .site-header .offcanvas {
+    --bs-offcanvas-bg: var(--bg);
+    --bs-offcanvas-width: min(20rem, 86vw);
+    --bs-offcanvas-border-color: var(--line);
+  }
+  .site-header .offcanvas-header { border-bottom: 1px solid var(--line); }
+  .site-header .nav-link {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    padding: .8rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-indicator { display: none; }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  --bs-btn-border-radius: var(--radius-sm);
+  --bs-btn-padding-x: 1.3rem;
+  --bs-btn-padding-y: .78rem;
+  --bs-btn-font-size: .95rem;
+  --bs-btn-font-weight: 500;
+  --bs-btn-line-height: 1.35;
+  --bs-btn-focus-shadow-rgb: 70, 100, 142;
+  transition: background-color .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+.btn-ink {
+  --bs-btn-color: #f7f8f6;
+  --bs-btn-bg: var(--ink);
+  --bs-btn-border-color: var(--ink);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #333b4a;
+  --bs-btn-hover-border-color: #333b4a;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #2b313d;
+  --bs-btn-active-border-color: #2b313d;
+}
+.btn-ink:hover { box-shadow: 0 10px 22px -14px rgba(32, 36, 44, .55); }
+
+.btn-line {
+  --bs-btn-color: var(--ink);
+  --bs-btn-bg: rgba(255, 255, 255, .55);
+  --bs-btn-border-color: var(--line-strong);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-hover-bg: #ffffff;
+  --bs-btn-hover-border-color: var(--accent);
+  --bs-btn-active-color: var(--ink);
+  --bs-btn-active-bg: var(--bg-alt);
+  --bs-btn-active-border-color: var(--accent);
+}
+
+.btn.btn-sm {
+  --bs-btn-padding-x: .85rem;
+  --bs-btn-padding-y: .4rem;
+  --bs-btn-font-size: .82rem;
+}
+
+.link-download {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .6rem 0;
+  font-size: .95rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  background-image: linear-gradient(var(--accent-soft), var(--accent-soft));
+  background-size: 100% 1px;
+  background-position: 0 calc(100% - .45rem);
+  background-repeat: no-repeat;
+}
+.link-download:hover { color: var(--accent-ink); }
+.link-download svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .3s var(--ease);
+}
+.link-download:hover svg { transform: translateY(2px); }
+
+/* ---------- Tags and project links ---------- */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: .35rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: .84rem;
+  color: var(--accent-ink);
+}
+.tags li { padding: 0 .75rem; border-left: 1px solid var(--line-strong); line-height: 1.3; }
+.tags li:first-child { padding-left: 0; border-left: 0; }
+
+.project-links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 1rem 0 0; }
+.project-links:not(:has(a:not([hidden]))) { display: none; }
+.project-links a {
+  font-weight: 500;
+  font-size: .93rem;
+  color: var(--ink);
+}
+.project-links a:hover { color: var(--accent-ink); }
+
+/* ---------- Forms ---------- */
+.contact-form .form-label {
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  margin-bottom: .35rem;
+}
+.contact-form .form-control {
+  background-color: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: .7rem .85rem;
+  font-size: .95rem;
+  color: var(--ink);
+  transition: border-color .25s var(--ease), box-shadow .25s var(--ease);
+}
+.contact-form .form-control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(120, 149, 188, .22);
+}
+.contact-form textarea.form-control { resize: vertical; min-height: 8.5rem; }
+.contact-form .was-validated .form-control:valid,
+.contact-form.was-validated .form-control:valid { border-color: var(--line-strong); background-image: none; }
+.form-status { font-size: .875rem; color: var(--muted-strong); }
+
+/* ---------- Social links ---------- */
+.social { display: flex; flex-wrap: wrap; gap: 1.5rem; list-style: none; padding: 0; margin: 1.75rem 0 0; }
+.social a { color: var(--ink); font-weight: 500; font-size: .93rem; }
+.social a:hover { color: var(--accent-ink); }
+
+/* ---------- Toast ---------- */
+.site-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 1100;
+  max-width: calc(100vw - 2rem);
+  width: max-content;
+  padding: .7rem 1.05rem;
+  background: var(--ink);
+  color: #f7f8f6;
+  border-radius: var(--radius-sm);
+  font-size: .875rem;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 8px);
+  transition: opacity .3s var(--ease), transform .3s var(--ease), visibility 0s .3s;
+}
+.site-toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity .3s var(--ease), transform .3s var(--ease);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+  font-size: .875rem;
+  color: var(--muted-strong);
+}
+.social-footer a { font-weight: 400; font-size: .875rem; color: var(--muted-strong); }

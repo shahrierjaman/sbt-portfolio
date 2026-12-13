@@ -1,0 +1,24 @@
+{% extends 'panel/base.html' %}
+{% block title %}{{ obj }} — {{ config.title }}{% endblock %}
+{% block content %}
+<h1 class="panel-title">{{ obj }}</h1>
+<p class="panel-sub">{{ config.title }} record #{{ obj.pk }}</p>
+
+<div class="panel-box">
+  <table class="detail-table">
+    <tbody>
+      {% for label, value in fields %}
+      <tr>
+        <th>{{ label }}</th>
+        <td>{% if value is True %}<span class="pill pill-on">Yes</span>{% elif value is False %}<span class="pill pill-off">No</span>{% elif value is None or value == '' %}—{% else %}{{ value }}{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="mt-4 d-flex gap-2 flex-wrap">
+    <a class="btn-panel primary" href="{% url 'panel_edit' table obj.pk %}">Edit</a>
+    <a class="btn-panel danger" href="{% url 'panel_delete' table obj.pk %}">Delete</a>
+    <a class="btn-panel" href="{% url 'panel_list' table %}">← Back to {{ config.title|lower }}</a>
+  </div>
+</div>
+{% endblock %}

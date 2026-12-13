@@ -107,3 +107,18 @@ class PanelTests(TestCase):
         self.assertContains(response, "Sample only")
         self.assertContains(response, "No file yet")
         self.assertNotContains(response, 'btn-ink btn-sm disabled')
+
+
+class HomeFeaturedFromDatabaseTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command("seed_portfolio", verbosity=0)
+
+    def test_renaming_project_in_panel_updates_home_page(self):
+        from .models import Project
+        project = Project.objects.get(slug="fake-news-detector")
+        project.title = "Fake News Detect"
+        project.save()
+        home = self.client.get(reverse("home"))
+        self.assertContains(home, "Fake News Detect")
+        self.assertNotContains(home, "Fake News Detector")

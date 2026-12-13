@@ -29,16 +29,6 @@ SECRET_KEY = env("DJANGO_SECRET_KEY", "dev-only-change-me-in-production-9f2k7x")
 DEBUG = env("DJANGO_DEBUG", "1") == "1"
 ALLOWED_HOSTS = [h.strip() for h in env("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",") if h.strip()]
 
-# Production (PythonAnywhere sets DJANGO_DEBUG=0 in its WSGI file)
-CSRF_TRUSTED_ORIGINS = [
-    o.strip() for o in env("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o.strip()
-]
-if not DEBUG:
-    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
-    SESSION_COOKIE_SECURE = True
-    CSRF_COOKIE_SECURE = True
-    SECURE_SSL_REDIRECT = env("DJANGO_SSL_REDIRECT", "1") == "1"
-
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -79,9 +69,7 @@ TEMPLATES = [{
 
 # ---------------------------------------------------------------- database
 if env("USE_SQLITE") == "1":
-    # Local quick test, and the live PythonAnywhere site (free accounts
-    # there have no MySQL; SQLite is fine for a portfolio). Local
-    # development keeps using XAMPP MySQL below.
+    # Quick local test only. The real setup is MySQL below.
     DATABASES = {"default": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": BASE_DIR / "db.sqlite3",
